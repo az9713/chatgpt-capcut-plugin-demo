@@ -1,0 +1,371 @@
+{
+  "version": "0.1.0",
+  "segments": [
+    {
+      "id": "audio:1177f4cb0f2d492ba8a58c8814f90a8b",
+      "type": "AUDIO",
+      "attributes": {
+        "source": "sid://6817167925540030466",
+        "meta_type": "SOUND",
+        "start.ms": 30000,
+        "volume": 0.08,
+        "duration.ms": 5000,
+        "fade_in.ms": 700,
+        "fade_out.ms": 1500
+      },
+      "parent_id": "draft",
+      "layout": {
+        "layer": 101
+      },
+      "timeline": {
+        "start.ms": 70000,
+        "duration.ms": 5000
+      }
+    },
+    {
+      "id": "audio:e77d4a8dd0864bf4bb1d07f0c2eeb155",
+      "type": "AUDIO",
+      "attributes": {
+        "source": "sid://6817167925540030466",
+        "meta_type": "SOUND",
+        "start.ms": 0,
+        "volume": 0.065,
+        "duration.ms": 15000,
+        "fade_in.ms": 700,
+        "fade_out.ms": 1500
+      },
+      "parent_id": "draft",
+      "layout": {
+        "layer": 101
+      },
+      "timeline": {
+        "start.ms": 0,
+        "duration.ms": 15000
+      }
+    },
+    {
+      "attributes": {
+        "auto_loop": true,
+        "fade_in.ms": 2000,
+        "fade_out.ms": 3500,
+        "source": "vid://v1281bgd000cdc7fgu7og65k0s8tti60",
+        "volume": 0.14,
+        "start.ms": 0,
+        "duration.ms": 75000
+      },
+      "id": "bgm_patch",
+      "type": "AUDIO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 100
+      },
+      "timeline": {
+        "start.ms": 0,
+        "duration.ms": 75000
+      }
+    },
+    {
+      "id": "color_filter:f1f49aae518e491296d1c488e32f981f",
+      "type": "COLOR_FILTER",
+      "attributes": {
+        "source": "vimo://7308710164272517634",
+        "intensity": 0.12
+      },
+      "parent_id": "draft",
+      "layout": {
+        "layer": 2
+      },
+      "timeline": {
+        "start.ms": 0,
+        "duration.ms": 75000
+      }
+    },
+    {
+      "attributes": {
+        "height": 720,
+        "width": 1280
+      },
+      "id": "draft",
+      "type": "DRAFT"
+    },
+    {
+      "id": "text:6df6be46ea2d4990a253820f8c3adcc6",
+      "type": "TEXT",
+      "attributes": {
+        "font": "vimo://7317175475195875841",
+        "font_size": 6,
+        "alignment": 1,
+        "text_color": "#FFFFFFFF",
+        "border_color": "#101216FF",
+        "border_width": 0.04,
+        "border_alpha": 0.7,
+        "content": "Tea Room",
+        "font_color": "#FFFFFFFF"
+      },
+      "parent_id": "draft",
+      "layout": {
+        "scale_x": 0.85,
+        "scale_y": 0.85,
+        "position_y": -0.72,
+        "position_x": 0.0,
+        "layer": 1
+      },
+      "timeline": {
+        "start.ms": 67000,
+        "duration.ms": 3000
+      }
+    },
+    {
+      "id": "text:ae8501d625da4765b3b17e7a6f96fb09",
+      "type": "TEXT",
+      "attributes": {
+        "font": "vimo://7317175475195875841",
+        "font_size": 6,
+        "alignment": 1,
+        "text_color": "#FFFFFFFF",
+        "border_color": "#101216FF",
+        "border_width": 0.04,
+        "border_alpha": 0.7,
+        "content": "Library",
+        "font_color": "#FFFFFFFF"
+      },
+      "parent_id": "draft",
+      "layout": {
+        "scale_x": 0.85,
+        "scale_y": 0.85,
+        "position_y": -0.72,
+        "position_x": 0.0,
+        "layer": 1
+      },
+      "timeline": {
+        "start.ms": 48000,
+        "duration.ms": 3500
+      }
+    },
+    {
+      "id": "text:e4de59840abc4db8b9a04dc873f8ea5c",
+      "type": "TEXT",
+      "attributes": {
+        "font": "vimo://7317175475195875841",
+        "font_size": 7,
+        "alignment": 1,
+        "text_color": "#FFFFFFFF",
+        "border_color": "#101216FF",
+        "border_width": 0.04,
+        "border_alpha": 0.7,
+        "content": "Pagoda at Dusk",
+        "font_color": "#FFFFFFFF"
+      },
+      "parent_id": "draft",
+      "layout": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "position_y": 0.72,
+        "position_x": 0.0,
+        "layer": 1
+      },
+      "timeline": {
+        "start.ms": 3500,
+        "duration.ms": 4000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 197500,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 3000
+      },
+      "id": "video_0",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 0,
+        "duration.ms": 3000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 0,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 12000
+      },
+      "id": "video_1",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 3000,
+        "duration.ms": 12000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 16000,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 7000
+      },
+      "id": "video_2",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 15000,
+        "duration.ms": 7000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 58000,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 12000
+      },
+      "id": "video_3",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 22000,
+        "duration.ms": 12000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 88000,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 10000
+      },
+      "id": "video_4",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 34000,
+        "duration.ms": 10000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 98000,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 15000
+      },
+      "id": "video_5",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 44000,
+        "duration.ms": 15000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 113000,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 6000
+      },
+      "id": "video_6",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 59000,
+        "duration.ms": 6000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 190750,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 5000
+      },
+      "id": "video_7",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 65000,
+        "duration.ms": 5000
+      }
+    },
+    {
+      "attributes": {
+        "background.color": "#000000",
+        "height": 720,
+        "meta_type": "video",
+        "source": "vid://v12c36gd000cdc7fe6vog65mpti7istg",
+        "start.ms": 195750,
+        "volume": 0.0,
+        "width": 1280,
+        "duration.ms": 5000
+      },
+      "id": "video_8",
+      "type": "VIDEO",
+      "parent_id": "draft",
+      "layout": {
+        "layer": 0
+      },
+      "timeline": {
+        "start.ms": 70000,
+        "duration.ms": 5000
+      }
+    }
+  ]
+}

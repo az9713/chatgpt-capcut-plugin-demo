@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagoda — original and polished comparison</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101216;color:#eef1f6}
+*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:1640px;margin:auto}
+h1{font-size:24px;margin:0 0 8px;font-weight:650;letter-spacing:-.4px}
+.intro{color:#b6becb;font-size:14px;line-height:1.55;margin:0 0 20px}.intro strong{color:#e5ebf5;font-weight:500}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;min-width:0;background:#181d25;border:1px solid #343d4c;border-radius:10px;overflow:hidden}
+figcaption{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:600}
+figcaption small{font-size:12px;font-weight:400;color:#aeb9c9}.polished{border-color:#657ea4}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.time{padding:9px 14px;font-size:12px;color:#b4bece;font-variant-numeric:tabular-nums}
+.controls{margin-top:16px;padding:16px;background:#181d25;border:1px solid #343d4c;border-radius:10px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}button,select,.download{font:inherit;font-size:14px;border:1px solid #56647a;border-radius:6px;background:#242d3b;color:#f0f3f8;padding:9px 14px;text-decoration:none;cursor:pointer}
+button:hover,.download:hover{background:#33425a}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #b0caff;outline-offset:3px}
+#play{min-width:112px;background:#d3e2fb;color:#142237;border-color:#d3e2fb;font-weight:600}label{font-size:14px;display:inline-flex;gap:8px;align-items:center}input[type=checkbox]{accent-color:#b2caff;width:17px;height:17px}
+#state{font-size:13px;color:#b4c3da;margin-left:auto}.seekrow{display:flex;gap:12px;align-items:center;margin-top:16px;font-variant-numeric:tabular-nums;font-size:13px}
+#seek{width:100%;accent-color:#c6d8f8;cursor:pointer}#clock{min-width:105px;text-align:right}
+.chapters{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.chapters button{font-size:12px;background:transparent;padding:6px 10px;color:#c3d0e5}
+.hint{margin:13px 0 0;color:#aeb9c9;font-size:12px;line-height:1.5}.footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.download{font-size:12px;background:transparent;color:#bfcce2}
+@media(max-width:600px){body{padding:12px}.comparison{gap:8px}figcaption{padding:10px;font-size:13px;display:block}figcaption small{display:block;margin-top:4px}.time{padding:8px;font-size:11px}.controls{padding:12px}#state{width:100%;margin-left:0}}
+
+[hidden]{display:none!important}
+.live-guide{margin-top:10px;padding:12px;background:#1a2230;border:1px solid #5f7594;border-radius:9px}
+.guide-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.guide-head h2{font-size:16px;line-height:1.25;margin:0}.guide-kicker{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#b6c9e5;display:block;margin-bottom:3px}
+.guide-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.guide-actions label{font-size:12px}.guide-actions button{padding:5px 9px;font-size:12px}
+.guide-range{font-size:11px;color:#aebfd7;font-variant-numeric:tabular-nums;margin-top:3px}
+.guide-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.guide-cards article{min-width:0;border-left:2px solid #849fc4;padding-left:10px}.guide-cards h3{margin:0 0 4px;font-size:12px;letter-spacing:.3px;color:#d0e0fa}
+.guide-cards p{font-size:12px;line-height:1.45;margin:0;color:#eef2f8}
+.guide-text{font-size:12px;line-height:1.4;color:#d5e4fb;padding:7px 9px;margin:9px 0 0;background:#242f41;border-radius:5px}
+.guide-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:9px;flex-wrap:wrap}
+.guide-bottom p{font-size:11px;line-height:1.35;color:#b4c5df;margin:0}.guide-nav{display:flex;gap:7px}.guide-nav button{padding:4px 9px;font-size:11px}
+.guide-nav button:disabled{opacity:.4;cursor:default}
+body.guide-visible{padding:12px}body.guide-visible h1{font-size:21px;margin-bottom:6px}
+body.guide-visible .intro{font-size:12px;margin-bottom:10px;line-height:1.4}
+body.guide-visible video{max-height:30vh}
+body.guide-visible .guide-kicker{display:none}
+body.guide-visible figcaption{padding:8px 12px;font-size:14px}body.guide-visible .time{padding:5px 12px;font-size:11px}
+body.guide-visible .controls{padding:10px 12px;margin-top:10px}body.guide-visible .row{gap:8px}
+body.guide-visible .row button,body.guide-visible .row select{padding:6px 10px;font-size:12px}body.guide-visible .row label{font-size:12px}
+body.guide-visible .seekrow{margin-top:8px;font-size:11px}body.guide-visible .seekrow label{font-size:11px;white-space:nowrap}
+body.guide-visible .chapters{margin-top:8px}body.guide-visible .chapters button{padding:4px 8px;font-size:11px}
+body.guide-visible .hint{display:none}body.guide-visible .footer{margin-top:10px}
+@media(max-width:650px){.guide-cards{grid-template-columns:1fr;gap:8px}.guide-head h2{font-size:14px}.guide-bottom{align-items:flex-start}.guide-actions{gap:7px}}
+
+</style></head>
+<body class="guide-visible"><main><nav style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font:13px system-ui"><a style="color:#bdd5ff" href="index.html">Compare videos</a><a style="color:#bdd5ff" href="CAPCUT_EDIT_CHANGELOG.html#workflow">How it was made</a><a style="color:#bdd5ff" href="CAPCUT_EDIT_CHANGELOG.html#capcut">CapCut frame audit</a><a style="color:#bdd5ff" href="https://github.com/az9713/chatgpt-capcut-plugin-demo">GitHub repository</a></nav>
+<h1>Pagoda at Dusk — compare the improvements</h1>
+<p class="intro"><strong>Original: 3:21</strong> → <strong>Polished: 1:15</strong> · 63% shorter · both 720p, 24 fps.<br>Scene matching shows the same source moment on both sides, so you can compare titles and color. Live notes explain each change as the polished video plays.</p>
+<section class="comparison" aria-label="Original and polished videos">
+<figure><figcaption>Original <small>Unaltered source</small></figcaption><video id="original" playsinline preload="auto" muted src="assets/original.mp4" aria-label="Original video"></video><div class="time" id="sourceClock">Source time —</div></figure>
+<figure class="polished"><figcaption>Polished <small>Titles · color · sound mix</small></figcaption><video id="polished" playsinline preload="auto" src="assets/polished.mp4" aria-label="Polished video"></video><div class="time" id="polishedClock">Polished time —</div></figure>
+</section>
+<section class="controls" aria-label="Comparison controls">
+<div class="row"><button id="play">Play both</button><button id="restart">Restart</button><label><input id="match" type="checkbox" checked>Match scenes</label><label for="audio">Audio <select id="audio"><option value="polished">Polished</option><option value="original">Original</option><option value="mute">Mute both</option></select></label><span id="state" role="status">Loading videos…</span></div>
+<div class="seekrow"><label for="seek">Polished timeline</label><input id="seek" type="range" min="0" max="75" step="0.041666667" value="0" aria-label="Polished timeline"><span id="clock">00:00 / 01:15</span></div>
+
+<section class="live-guide" aria-label="Live editing explanations">
+ <div class="guide-head"><div><span class="guide-kicker">Live editing guide</span><h2 id="guide-title" aria-live="polite">Mountain-view teaser</h2><div class="guide-range" id="guide-range">00:00–00:03 · change 1 of 7</div></div>
+ <div class="guide-actions"><label><input id="guide-pause" type="checkbox">Pause at each change</label><button id="guide-toggle" type="button" aria-expanded="true" aria-controls="guide-body">Hide explanations</button></div></div>
+ <div id="guide-body">
+  <div class="guide-cards"><article><h3>Color</h3><p id="guide-color"></p></article><article><h3>Pacing</h3><p id="guide-pacing"></p></article><article><h3>Sound</h3><p id="guide-sound"></p></article></div>
+  <p class="guide-text" id="guide-text" hidden></p>
+  <div class="guide-bottom"><div><p id="guide-listening"></p><p id="guide-mode"></p></div><div class="guide-nav"><button id="guide-previous" type="button">Previous change</button><button id="guide-next" type="button">Next change</button></div></div>
+ </div>
+</section>
+
+<div class="chapters" aria-label="Compare key moments"><button data-time="0">Mountain teaser</button><button data-time="4.8">Opening title</button><button data-time="25">Dining room</button><button data-time="49.5">Library</button><button data-time="68.5">Tea room</button><button data-time="72.5">Ending</button></div>
+<p class="hint" id="hint">Scene matching follows the polished edit and skips the removed passages on the original side. Turn it off for independent playback of the complete original.</p>
+</section>
+<div class="footer"><a class="download" href="CAPCUT_EDIT_CHANGELOG.html">Change log and reasons</a><a class="download" href="assets/polished.mp4" download="pagoda_polished_24fps.mp4">Download polished video</a><a class="download" href="assets/original.mp4" download="pagoda_walk.mp4">Download original video</a><a class="download" href="pagoda-single-player.html">Polished video only</a></div>
+</main>
+<script>
+'use strict';
+const original=document.getElementById('original'), polished=document.getElementById('polished');
+const play=document.getElementById('play'), restart=document.getElementById('restart');
+const match=document.getElementById('match'), audio=document.getElementById('audio');
+const seek=document.getElementById('seek'), clock=document.getElementById('clock');
+const sourceClock=document.getElementById('sourceClock'), polishedClock=document.getElementById('polishedClock');
+const state=document.getElementById('state'), hint=document.getElementById('hint');
+let shots=[], lastShot=-1, ready=false;
+const format=(t,decimal=false)=>{t=Math.max(0,Number.isFinite(t)?t:0);const m=Math.floor(t/60),s=t%60;return String(m).padStart(2,'0')+':'+(decimal?s.toFixed(1).padStart(4,'0'):String(Math.floor(s)).padStart(2,'0'));};
+function shotAt(t){for(let i=shots.length-1;i>=0;i--)if(t>=shots[i].start)return i;return 0;}
+function syncOriginal(force=false){
+ if(!ready||!match.checked||original.readyState<1)return;
+ const i=shotAt(polished.currentTime),shot=shots[i];
+ const target=Math.max(0,Math.min(original.duration-1/24,shot.source+polished.currentTime-shot.start));
+ const drift=target-original.currentTime,changed=i!==lastShot;
+ if((force||changed||Math.abs(drift)>.15)&&(!original.seeking||force||changed)){
+   original.currentTime=target;original.playbackRate=1;
+ }else if(!original.paused&&!original.seeking){original.playbackRate=Math.abs(drift)>.035?(drift>0?1.025:.975):1;}
+ lastShot=i;
+}
+function update(){
+ seek.value=String(polished.currentTime);clock.textContent=format(polished.currentTime)+' / 01:15';
+ sourceClock.textContent='Source '+format(original.currentTime,true)+' / 03:20.8';
+ polishedClock.textContent='Polished '+format(polished.currentTime,true)+' / 01:15.0';
+ play.textContent=original.paused&&polished.paused?'Play both':'Pause both';
+ if(typeof updateGuide==='function')updateGuide(polished.currentTime);
+}
+function setAudio(){original.muted=audio.value!=='original';polished.muted=audio.value!=='polished';if(typeof updateGuide==='function')updateGuide(polished.currentTime);}
+async function playBoth(){
+ if(!ready){state.textContent='Still loading videos…';return;}
+ if(polished.ended){polished.currentTime=0;lastShot=-1;if(!match.checked)original.currentTime=0;}
+ syncOriginal(true);setAudio();
+ try{await Promise.all([original.play(),polished.play()]);state.textContent=match.checked?'Playing matching scenes':'Playing independently';}
+ catch(e){original.pause();polished.pause();state.textContent='Playback paused. Press Play both to retry.';}
+ update();
+}
+function pauseBoth(){original.pause();polished.pause();original.playbackRate=1;syncOriginal(true);state.textContent='Paused';update();}
+function seekPolished(t){polished.currentTime=Math.min(75,Math.max(0,t));lastShot=-1;syncOriginal(true);update();}
+play.onclick=()=>original.paused&&polished.paused?playBoth():pauseBoth();
+restart.onclick=()=>{pauseBoth();polished.currentTime=0;original.currentTime=match.checked?shots[0].source:0;lastShot=-1;syncOriginal(true);update();};
+seek.oninput=()=>seekPolished(Number(seek.value));
+audio.onchange=setAudio;
+match.onchange=()=>{
+ original.controls=!match.checked;polished.controls=!match.checked;
+ original.playbackRate=1;lastShot=-1;
+ if(match.checked){syncOriginal(true);if(polished.paused)original.pause();else original.play().catch(()=>{});}
+ else{pauseBoth();original.currentTime=0;}
+ hint.textContent=match.checked?'Scene matching follows the polished edit and skips the removed passages on the original side. Turn it off for independent playback of the complete original.':'Independent mode: the complete 3:21 original is available on the left. Use either video’s controls, or Play both, to compare the original pacing with the shorter cut.';
+ state.textContent=match.checked?'Matching scenes':'Independent playback';update();
+};
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{pauseBoth();seekPolished(Number(b.dataset.time));});
+polished.addEventListener('seeking',()=>syncOriginal(true));
+polished.addEventListener('seeked',()=>{syncOriginal(true);update();});
+polished.addEventListener('play',()=>{if(match.checked){syncOriginal(true);original.play().catch(()=>{});}update();});
+polished.addEventListener('pause',()=>{if(match.checked){original.pause();syncOriginal(true);}update();});
+polished.addEventListener('ended',()=>{if(match.checked)original.pause();state.textContent='Finished';update();});
+polished.addEventListener('timeupdate',()=>{syncOriginal();update();});
+original.addEventListener('timeupdate',update);original.addEventListener('seeked',update);
+for(const v of [original,polished])v.addEventListener('error',()=>{state.textContent=(v===original?'Original':'Polished')+' video could not load.';});
+function frames(){syncOriginal();update();if(polished.requestVideoFrameCallback)polished.requestVideoFrameCallback(frames);}
+Promise.all([fetch('pagoda-shot-map.json').then(r=>{if(!r.ok)throw Error('shot map');return r.json();}),
+ ...[original,polished].map(v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});}))])
+ .then(([map])=>{shots=map;ready=true;syncOriginal(true);setAudio();update();state.textContent='Ready — matching scenes';if(polished.requestVideoFrameCallback)polished.requestVideoFrameCallback(frames);})
+ .catch(()=>{state.textContent='Comparison could not load. The download links remain available.';});
+</script>
+<script src="pagoda-live-guide.js"></script>
+</body></html>

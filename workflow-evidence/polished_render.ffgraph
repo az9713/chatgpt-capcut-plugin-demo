@@ -1,0 +1,16 @@
+[0:v]trim=duration=3.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v0];
+[1:v]trim=duration=12.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v1];
+[2:v]trim=duration=7.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v2];
+[3:v]trim=duration=12.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v3];
+[4:v]trim=duration=10.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v4];
+[5:v]trim=duration=15.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v5];
+[6:v]trim=duration=6.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v6];
+[7:v]trim=duration=5.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v7];
+[8:v]trim=duration=5.0,setpts=PTS-STARTPTS,fps=24,setsar=1[v8];
+[v0][v1][v2][v3][v4][v5][v6][v7][v8]concat=n=9:v=1:a=0[cut];
+[cut]colorbalance=rs=-0.008:bs=0.008:rm=-0.018:gm=0.002:bm=0.016:rh=-0.006:bh=0.008:pl=1,eq=saturation=0.975:contrast=1.005:brightness=0.002,ass=polished_titles.ass,format=yuv420p[vout];
+[9:a]atrim=start=0:duration=75,asetpts=PTS-STARTPTS,aresample=48000,volume=-5.5dB,afade=t=in:st=0:d=2,afade=t=out:st=71.5:d=3.5[music];
+[10:a]asplit=2[nature0][nature1];
+[nature0]atrim=start=0:duration=15,asetpts=PTS-STARTPTS,aresample=48000,highpass=f=80,lowpass=f=8000,volume=11dB,afade=t=in:st=0:d=0.7,afade=t=out:st=13.5:d=1.5,apad=whole_dur=75[exterior];
+[nature1]atrim=start=30:duration=5,asetpts=PTS-STARTPTS,aresample=48000,highpass=f=80,lowpass=f=8000,volume=11dB,afade=t=in:st=0:d=0.7,afade=t=out:st=3.5:d=1.5,adelay=70000:all=1,apad=whole_dur=75[ending];
+[music][exterior][ending]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.8913:level=false,atrim=duration=75[aout]

@@ -1,0 +1,843 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex + CapCut — editing changes and workflow</title><style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101216;color:#e9edf4;font:16px/1.65 system-ui,sans-serif}main{max-width:1140px;padding:28px 24px 64px;margin:auto}h1{font-size:30px;line-height:1.2;letter-spacing:-.5px}h2{margin-top:42px;font-size:23px;line-height:1.35;border-bottom:1px solid #394250;padding-bottom:10px}h3{font-size:18px;margin-top:26px}a{color:#b9d2ff}nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:30px}nav a{padding:8px 13px;border:1px solid #55647c;border-radius:6px;text-decoration:none}details{padding:12px 18px;background:#1a202a;border:1px solid #394250;border-radius:8px}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:14px;margin:20px 0}th,td{border:1px solid #394250;text-align:left;vertical-align:top;padding:10px 12px;min-width:100px}th{background:#252e3c;color:#fff}tr:nth-child(even){background:#171e28}code{font-family:Consolas,monospace;font-size:.88em;overflow-wrap:anywhere;color:#d4e2fc}p,li{overflow-wrap:anywhere}strong{color:#fff}li{margin:6px 0}article>p:first-of-type{color:#aebbd0}@media(max-width:650px){main{padding:20px 15px}h1{font-size:25px}table{font-size:12px}}</style>
+<link rel="stylesheet" href="report-tabs.css"><link rel="stylesheet" href="workflow-animation.css"></head><body><main>
+<nav aria-label="Report links"><a href="index.html">Play comparison</a><a href="https://github.com/az9713/chatgpt-capcut-plugin-demo">GitHub repository</a><a href="CAPCUT_EDIT_CHANGELOG.md" download>Download change log</a><a href="CAPCUT_WORKFLOW.md" download>Download workflow</a><a href="CAPCUT_FRAME_AUDIT.md" download>Download CapCut audit</a></nav>
+<div class="report-tabs" role="tablist" aria-label="Report sections"><button id="tab-changes" role="tab" aria-controls="changes" aria-selected="true" tabindex="0">Editing changes</button><button id="tab-workflow" role="tab" aria-controls="workflow" aria-selected="false" tabindex="-1">How it was made</button><button id="tab-capcut" role="tab" aria-controls="capcut" aria-selected="false" tabindex="-1">CapCut: frame by frame</button></div><section id="changes" role="tabpanel" aria-labelledby="tab-changes" tabindex="0"><details><summary>Contents — Editing changes</summary><div class="toc">
+<ul>
+<li><a href="#pagoda-at-dusk-editing-changes-and-their-justification">Pagoda at Dusk: editing changes and their justification</a><ul>
+<li><a href="#what-this-report-covers">What this report covers</a></li>
+<li><a href="#results-at-a-glance">Results at a glance</a></li>
+<li><a href="#how-to-use-the-side-by-side-comparison">How to use the side-by-side comparison</a></li>
+<li><a href="#change-by-change-justification-and-responsibility">Change-by-change justification and responsibility</a></li>
+<li><a href="#final-shot-by-shot-edit">Final shot-by-shot edit</a><ul>
+<li><a href="#changes-from-capcut-ais-first-cut">Changes from CapCut AI's first cut</a></li>
+</ul>
+</li>
+<li><a href="#color-actual-settings-and-intended-effect">Color: actual settings and intended effect</a></li>
+<li><a href="#text-content-timing-and-presentation">Text: content, timing, and presentation</a></li>
+<li><a href="#sound-actual-final-mix">Sound: actual final mix</a></li>
+<li><a href="#export-and-verification">Export and verification</a></li>
+<li><a href="#capcut-login-friction-and-workflow-limitation">CapCut login friction and workflow limitation</a></li>
+<li><a href="#timed-explanations-in-the-comparison-player">Timed explanations in the comparison player</a></li>
+<li><a href="#files-and-evidence">Files and evidence</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><article><h1 id="pagoda-at-dusk-editing-changes-and-their-justification">Pagoda at Dusk: editing changes and their justification</h1>
+<p>Date: December 1, 2026</p>
+<h2 id="what-this-report-covers">What this report covers</h2>
+<p>This is the complete editorial change log for <code>pagoda_walk.mp4</code> and <code>pagoda_polished_24fps.mp4</code>. Before this report, the project contained login-friction notes and machine-readable editing/verification records, but no consolidated explanation of the changes and their reasons.</p>
+<p><strong>Attribution matters:</strong> CapCut AI made the first rough cut and supplied catalog audio. The assistant then revised the editable draft using the CapCut plugin and its bundled draft-editing functions. After CapCut's browser editor failed to initialize, the user explicitly approved a local render. The final MP4 was rendered locally from the original 24 fps footage and saved CapCut timeline, with local text rendering, audio mixing, and a comparable subtle color correction. It is not a successful final export from CapCut Studio, and not every final improvement was made automatically by CapCut AI.</p>
+<h2 id="results-at-a-glance">Results at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Original</th>
+<th>CapCut AI rough-cut preview</th>
+<th>Final polished video</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duration</td>
+<td>200.75 seconds, about 3:21</td>
+<td>About 75 seconds</td>
+<td>Exactly 75 seconds</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>1280 × 720</td>
+<td>1280 × 720</td>
+<td>1280 × 720</td>
+</tr>
+<tr>
+<td>Frame rate</td>
+<td>24 fps</td>
+<td>30 fps</td>
+<td>24 fps</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>Continuous walkthrough</td>
+<td>Nine selected shots</td>
+<td>Nine shots with revised boundaries</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>No added editorial titles</td>
+<td>No titles in returned editable seed</td>
+<td>Opening title and two room labels</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Original embedded soundtrack</td>
+<td>Added piano; source-clip audio muted</td>
+<td>Piano plus sparse wind-and-bird ambience</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Original rendered look</td>
+<td>No filter in returned editable seed</td>
+<td>Subtle local cool-neutral correction</td>
+</tr>
+</tbody>
+</table>
+<p>Running time was reduced by 125.75 seconds, or <strong>62.64%</strong>. This was achieved through selection and rearrangement, not by speeding up the footage. The three-second teaser repeats part of the closing view; the 75-second video therefore contains 72 seconds of unique source footage.</p>
+<h2 id="how-to-use-the-side-by-side-comparison">How to use the side-by-side comparison</h2>
+<p>Open the existing comparison player and leave <strong>Match scenes</strong> enabled to compare corresponding source moments. The original side jumps across the passages removed by the edit; it is still the full original file, not an independently polished version. The different clocks identify original-source time versus polished-video time.</p>
+<ul>
+<li><strong>Opening title, 00:04.8 polished / 00:01.8 original:</strong> compare the same exterior composition. Look at the warm timber, pale wall surfaces, foliage, and sky. The new title is an orientation aid, not additional architectural detail.</li>
+<li><strong>Dining room, 00:25 polished / 01:01 original:</strong> inspect the balance of warm wood and pale walls. The grade is intentionally restrained.</li>
+<li><strong>Library, 00:49.5 polished / 01:43.5 original:</strong> compare the room label and the treatment of interior warmth. Pausing gives the most useful color comparison.</li>
+<li><strong>Tea room, 01:08.5 polished / 03:14.25 original:</strong> inspect the label and the selected room reveal after much of the approach was removed.</li>
+<li><strong>Ending, 01:12.5 polished / 03:18.25 original:</strong> compare the mountain view while listening for the quiet ambience and music fade.</li>
+</ul>
+<p>To judge <strong>pacing</strong>, turn <strong>Match scenes off</strong> and watch the original independently. Matching mode deliberately skips the removed navigation, so it cannot by itself demonstrate how long the unedited walk felt. Use the video's own controls to explore the full 3:21 original.</p>
+<p>To judge <strong>sound</strong>, switch <strong>Audio</strong> between Original and Polished at the same matched scene. Only one soundtrack plays at a time. Both sides retain 24 fps; 24 fps is the requested delivery format, not an inherent quality upgrade over the original.</p>
+<h2 id="change-by-change-justification-and-responsibility">Change-by-change justification and responsibility</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Why it was made</th>
+<th>Who/what implemented it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shorten the walkthrough to 75 seconds</td>
+<td>Reduce time spent navigating and revisiting similar views; concentrate attention on the building and furnished spaces.</td>
+<td>CapCut AI created the 75-second rough cut; the assistant refined its shot selection and timing.</td>
+</tr>
+<tr>
+<td>Put a three-second mountain-view teaser first</td>
+<td>Show a strong destination before beginning the exterior-to-interior tour. This gives viewers an early reason to continue.</td>
+<td>Proposed by the assistant, initially assembled by CapCut AI, then trimmed more precisely in the CapCut draft and local render.</td>
+</tr>
+<tr>
+<td>Return to the exterior after the teaser</td>
+<td>Establish the building before entering its rooms.</td>
+<td>CapCut AI structure, retained and lengthened by the assistant.</td>
+</tr>
+<tr>
+<td>Remove a retained stair passage and long tea-room approach</td>
+<td>The rough cut still included source 02:20–02:25 and source 02:48–03:05. These spent time on navigation and wall-facing views.</td>
+<td>Assistant revised the CapCut draft through the bundled atomic functions; local render follows that revised timeline.</td>
+</tr>
+<tr>
+<td>Give the dining room and library more coherent coverage</td>
+<td>Spend the recovered time on meaningful furnished interiors rather than transitional movement.</td>
+<td>Assistant refinement of the CapCut timeline.</td>
+</tr>
+<tr>
+<td>End with a five-second mountain-view shot</td>
+<td>Provide a calm payoff and enough time to register the landscape.</td>
+<td>CapCut AI included an ending shot; assistant corrected its source range and retained five seconds.</td>
+</tr>
+<tr>
+<td>Correct the final clip's source overrun</td>
+<td>The rough-cut seed requested source 03:16–03:21, but the source ends at 03:20.750. The final range ends within the real media.</td>
+<td>Assistant correction.</td>
+</tr>
+<tr>
+<td>Use clean cuts</td>
+<td>Keep attention on the architecture and preserve camera motion inside shots. No decorative transitions are needed for this treatment.</td>
+<td>Final timeline and local renderer use straight cuts; the optional dissolve suggestion was not implemented.</td>
+</tr>
+<tr>
+<td>Add the opening title and two room labels</td>
+<td>Orient the viewer without a long explanation or unverified geographic/historical claims.</td>
+<td>Assistant added text to the CapCut cloud draft and recreated it locally for the final render.</td>
+</tr>
+<tr>
+<td>Retain warmth while gently moderating the amber cast</td>
+<td>Preserve the dusk mood and timber character while making the overall treatment a little less strongly warm and saturated.</td>
+<td>Assistant selected a 12%-strength CapCut catalog filter for the cloud draft. The final uses the explicitly approved comparable local correction, not that proprietary filter.</td>
+</tr>
+<tr>
+<td>Replace the embedded source audio with one piano bed</td>
+<td>Give the showcase a consistent musical identity and avoid competing soundtracks.</td>
+<td>CapCut AI muted source-clip audio and selected the piano. The final local render retains that source-audio mute and remixes the selected piano.</td>
+</tr>
+<tr>
+<td>Add sparse wind-and-bird ambience</td>
+<td>Suggest a setting around the exterior and closing landscape without filling the interior scenes with outdoor sound.</td>
+<td>Audio found through the CapCut catalog; placement and final mixing by the assistant.</td>
+</tr>
+<tr>
+<td>Adjust audio gains based on actual source levels</td>
+<td>The nature recording is much quieter than the piano. Raw volume percentages alone would not produce a useful balance.</td>
+<td>Assistant measured source levels and applied local gain adjustments.</td>
+</tr>
+<tr>
+<td>Fade audio in and out</td>
+<td>Avoid abrupt soundtrack starts and stops, and let the closing image settle.</td>
+<td>CapCut draft specified music fades; final local mix implements music and ambience fades.</td>
+</tr>
+<tr>
+<td>Export at native 24 fps from the original source</td>
+<td>Meet the user's requirement without converting the 30 fps rough-cut preview back to 24 fps.</td>
+<td>Assistant's approved local render.</td>
+</tr>
+<tr>
+<td>Add synchronized comparison and original/polished audio selection</td>
+<td>Make it possible to inspect matching images and hear the two soundtracks separately.</td>
+<td>Assistant-built local comparison player; this is a review tool, not a CapCut video effect.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-shot-by-shot-edit">Final shot-by-shot edit</h2>
+<p>Source ranges are start-inclusive and end-exclusive. Ranges are shown as minutes:seconds, with millisecond precision where needed. Adjacent library shots and the closing tea-room/view shots continue through contiguous source footage; they are separate timeline segments, not extra jumps in the scene.</p>
+<table>
+<thead>
+<tr>
+<th>Polished range</th>
+<th>Original source range</th>
+<th>Editorial purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00–00:03</td>
+<td>03:17.500–03:20.500</td>
+<td>Mountain-view teaser</td>
+</tr>
+<tr>
+<td>00:03–00:15</td>
+<td>00:00–00:12</td>
+<td>Exterior establishing view</td>
+</tr>
+<tr>
+<td>00:15–00:22</td>
+<td>00:16–00:23</td>
+<td>Entry and interior orientation</td>
+</tr>
+<tr>
+<td>00:22–00:34</td>
+<td>00:58–01:10</td>
+<td>Dining/furnished room</td>
+</tr>
+<tr>
+<td>00:34–00:44</td>
+<td>01:28–01:38</td>
+<td>Library approach and room reveal</td>
+</tr>
+<tr>
+<td>00:44–00:59</td>
+<td>01:38–01:53</td>
+<td>Library and landscape-facing interior</td>
+</tr>
+<tr>
+<td>00:59–01:05</td>
+<td>01:53–01:59</td>
+<td>Library continuation, replacing the retained stair passage</td>
+</tr>
+<tr>
+<td>01:05–01:10</td>
+<td>03:10.750–03:15.750</td>
+<td>Tea-room reveal</td>
+</tr>
+<tr>
+<td>01:10–01:15</td>
+<td>03:15.750–03:20.750</td>
+<td>Closing mountain view</td>
+</tr>
+</tbody>
+</table>
+<h3 id="changes-from-capcut-ais-first-cut">Changes from CapCut AI's first cut</h3>
+<p>The first seed used source ranges 195–198, 0–8, 16–23, 62–70, 90–98, 98–112, 140–145, 168–185, and 196–201 seconds, respectively. The table above is the final assistant-refined selection. This distinction is important when attributing the final pacing to CapCut AI.</p>
+<h2 id="color-actual-settings-and-intended-effect">Color: actual settings and intended effect</h2>
+<p>The final correction is global and deliberately small. It does not use selective masks or room-specific grading.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Intended effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red balance, shadows / midtones / highlights</td>
+<td>−0.008 / −0.018 / −0.006</td>
+<td>Gently moderate excess red warmth</td>
+</tr>
+<tr>
+<td>Blue balance, shadows / midtones / highlights</td>
+<td>+0.008 / +0.016 / +0.008</td>
+<td>Gently counter the warm cast</td>
+</tr>
+<tr>
+<td>Green balance, midtones</td>
+<td>+0.002</td>
+<td>Small balancing adjustment</td>
+</tr>
+<tr>
+<td>Preserve lightness</td>
+<td>Enabled</td>
+<td>Limit brightness shifts caused by color balancing</td>
+</tr>
+<tr>
+<td>Saturation multiplier</td>
+<td>0.975</td>
+<td>Reduce saturation by 2.5% in the filter parameter</td>
+</tr>
+<tr>
+<td>Contrast multiplier</td>
+<td>1.005</td>
+<td>Very small contrast increase</td>
+</tr>
+<tr>
+<td>Brightness offset</td>
+<td>+0.002</td>
+<td>Very small brightness adjustment</td>
+</tr>
+</tbody>
+</table>
+<p>These are FFmpeg control parameters, not measured changes in physical color temperature or perceived brightness. The original and final should still look similar in overall mood. A strong orange-to-blue transformation was not the goal. The final is a comparable treatment, not a pixel-identical rendering of CapCut's catalog filter <code>vimo://7308710164272517634</code> at 0.12 intensity.</p>
+<h2 id="text-content-timing-and-presentation">Text: content, timing, and presentation</h2>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Polished timing</th>
+<th>Final local presentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pagoda at Dusk</td>
+<td>00:03.500–00:07.500</td>
+<td>Top center, Segoe UI Semibold, nominal ASS font size 40 on a 1280 × 720 canvas, white with a restrained outline/shadow; 350 ms fade-in and 450 ms fade-out</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>00:48.000–00:51.500</td>
+<td>Bottom center, Segoe UI, nominal ASS font size 29; 250 ms fade-in and 350 ms fade-out</td>
+</tr>
+<tr>
+<td>Tea Room</td>
+<td>01:07.000–01:10.000</td>
+<td>Same room-label style and fades</td>
+</tr>
+</tbody>
+</table>
+<p>Local font rendering is not claimed to be identical to the font stored in the CapCut cloud draft. These are short editorial labels, not speech-recognition subtitles. No narration was generated.</p>
+<h2 id="sound-actual-final-mix">Sound: actual final mix</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Source and placement</th>
+<th>Treatment and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piano</td>
+<td>CapCut's selected “Sentimental Piano”; source 0–75 seconds throughout the final video</td>
+<td>−5.5 dB linear gain; two-second fade-in; 3.5-second fade-out starting at 01:11.500. A consistent, quiet musical bed.</td>
+</tr>
+<tr>
+<td>Exterior ambience</td>
+<td>Kenji Kageyama, “Environmental sounds of wild birds and wind in the village (autumn),” CapCut resource <code>6817167925540030466</code>; source 0–15 seconds placed at polished 0–15 seconds</td>
+<td>+11 dB gain because the supplied nature track is intrinsically quiet; 80 Hz high-pass and 8 kHz low-pass; 700 ms fade-in and 1.5-second fade-out.</td>
+</tr>
+<tr>
+<td>Closing ambience</td>
+<td>Same nature track, source 30–35 seconds, placed at polished 70–75 seconds</td>
+<td>Same gain, filters, and fades; a short outdoor return during the landscape ending.</td>
+</tr>
+<tr>
+<td>Original embedded audio</td>
+<td>Original video</td>
+<td>Muted in the polished version, avoiding a second competing soundtrack. It remains available in the comparison's Original audio option.</td>
+</tr>
+</tbody>
+</table>
+<p>The final mix measures <strong>−23.47 LUFS integrated</strong> and <strong>−5.76 dBTP true peak</strong>, with <strong>6.50 LU loudness range</strong>, on analysis of the decoded final MP4. That provides comfortable peak headroom without a maximized, aggressive mix. Loudness numbers establish level and headroom; they do not by themselves prove that a musical choice is aesthetically better.</p>
+<p>The verification JSON also contains fields named <code>output_i</code>, <code>output_tp</code>, and similar. Those describe the analyzer's hypothetical loudness-normalized output, not a second normalization applied to the delivered file. The actual delivered-file measurements are the <code>input_*</code> fields quoted above.</p>
+<h2 id="export-and-verification">Export and verification</h2>
+<p>The final was rendered from the original 24 fps source, not from the 30 fps CapCut rough-cut MP4.</p>
+<ul>
+<li>Duration: exactly 75.000 seconds.</li>
+<li>Video: H.264, 1280 × 720, 24/1 fps, exactly 1,800 frames.</li>
+<li>Audio: AAC stereo, 48 kHz, configured at 192 kbit/s.</li>
+<li>Full-file decoding completed without reported errors.</li>
+<li>The configured black-frame scan found no black intervals lasting at least 0.15 seconds at its 0.05 pixel threshold. This is a bounded automated check, not proof that every frame is flawless.</li>
+<li>Review frames confirmed all three text overlays and the closing view. In-app playback of the delivered file was verified.</li>
+<li>Rendering reported no duplicated or dropped video frames. The comparison's remuxed original preview was optimized for seeking without re-encoding its video or audio.</li>
+</ul>
+<p>No upscaling, AI detail restoration, optical-flow interpolation, geometry repair, stabilization, or comprehensive frame-by-frame architectural inspection was performed. A 720p source remains 720p; presentation edits cannot recover detail that was never rendered.</p>
+<h2 id="capcut-login-friction-and-workflow-limitation">CapCut login friction and workflow limitation</h2>
+<p>The user explicitly reported repeated sign-in requests after signing in and a final login click that did not respond. Both embedded and Chrome editor sessions remained on loading/sign-in screens, and Chrome logs showed an editor startup failure. Repeating sign-in was not an effective recovery and should not be described simply as the user failing to authenticate.</p>
+<p>The plugin's rough-cut, material-search, and cloud-draft operations succeeded. The available plugin tools did not expose a direct final-export operation, and the browser editor did not become usable. The user approved local rendering with comparable color correction. The final file and comparison player therefore do not require a CapCut Studio login.</p>
+<h2 id="timed-explanations-in-the-comparison-player">Timed explanations in the comparison player</h2>
+<p>The player now includes a live editing guide with separate Color, Pacing, and Sound notes. Seven scene chapters follow polished-video time: teaser (0–3 seconds), exterior (3–15), entry (15–22), dining room (22–34), library (34–65), tea room (65–70), and ending (70–75). Explanations update on playback and seeking.</p>
+<p>Additional timed notices explain the opening title and room labels while they are visible. Sound notes follow the actual music/ambience fades, and a listening indicator identifies whether Original, Polished, or Mute is selected. An optional <strong>Pause at each change</strong> setting stops playback at the next scene chapter. <strong>Previous change</strong> and <strong>Next change</strong> allow manual inspection; <strong>Hide explanations</strong> restores the larger video layout.</p>
+<p>These are review-player annotations. They do not alter or become part of either video file. In independent playback mode, the guide continues to follow the polished video's time and explicitly identifies that limitation.</p>
+<h2 id="files-and-evidence">Files and evidence</h2>
+<p>All paths below are relative to <code>the project workspace</code> unless stated otherwise.</p>
+<ul>
+<li><code>pagoda_walk.mp4</code> — original video.</li>
+<li><code>pagoda_polished_24fps.mp4</code> — delivered final video.</li>
+<li><code>CAPCUT_PLUGIN_NOTES.md</code> — user-reported login friction and workflow notes.</li>
+<li><code>.video_review/capcut_seed.json</code> — CapCut AI's returned editable rough-cut seed.</li>
+<li><code>.video_review/capcut_polish_audit.json</code> — assistant-applied draft operations.</li>
+<li><code>.video_review/capcut_saved_cloud.json</code> — polished draft read back after cloud save.</li>
+<li><code>.video_review/polished_render_recipe.json</code> and <code>render_polished_local.py</code> — local rendering recipe and implementation.</li>
+<li><code>.video_review/polished_titles.ass</code> and <code>polished_render.ffgraph</code> — exact title and audiovisual filter definitions.</li>
+<li><code>.video_review/polished_final_verification.json</code> — output format, decoding, black-frame, and audio measurements.</li>
+<li><code>.video_review/polished_final_review.jpg</code> — reviewed sample frames.</li>
+</ul>
+<p>The <a href="pagoda-player.html">live side-by-side comparison</a> is now published on GitHub Pages, with no local server or CapCut login needed. The original and final are published as <code>assets/original.mp4</code> and <code>assets/polished.mp4</code>; the source is remuxed for seeking without re-encoding. Archival working filenames below describe the original session. Public evidence is under <code>workflow-evidence/</code>.</p></article></section><section id="workflow" role="tabpanel" aria-labelledby="tab-workflow" tabindex="0" hidden><details><summary>Contents — How it was made</summary><div class="toc">
+<ul>
+<li><a href="#how-the-polished-video-was-made">How the polished video was made</a><ul>
+<li><a href="#watch-the-tools-work-together">Watch the tools work together</a></li>
+<li><a href="#the-workflow-at-a-glance">The workflow at a glance</a></li>
+<li><a href="#the-role-of-each-component">The role of each component</a></li>
+<li><a href="#how-they-communicated-the-actual-handoffs">How they communicated: the actual handoffs</a><ul>
+<li><a href="#1-your-words-became-tool-requests">1. Your words became tool requests</a></li>
+<li><a href="#2-the-video-crossed-into-capcut-as-media-bytes">2. The video crossed into CapCut as media bytes</a></li>
+<li><a href="#3-ai-editing-returned-a-proposal-not-the-finished-deliverable">3. AI editing returned a proposal, not the finished deliverable</a></li>
+<li><a href="#4-codex-revised-a-machine-readable-timeline">4. Codex revised a machine-readable timeline</a></li>
+<li><a href="#5-the-revised-json-was-saved-to-the-cloud-and-read-back">5. The revised JSON was saved to the cloud and read back</a></li>
+<li><a href="#6-the-browser-editor-route-failed-you-approved-a-local-route">6. The browser-editor route failed; you approved a local route</a></li>
+<li><a href="#7-python-passed-files-and-arguments-to-ffmpeg">7. Python passed files and arguments to FFmpeg</a></li>
+</ul>
+</li>
+<li><a href="#what-ffmpeg-actually-did-to-the-picture-and-sound">What FFmpeg actually did to the picture and sound</a><ul>
+<li><a href="#picture-decode-cut-join-grade-title-encode">Picture: decode → cut → join → grade → title → encode</a></li>
+<li><a href="#sound-two-existing-recordings-become-three-timeline-layers">Sound: two existing recordings become three timeline layers</a></li>
+<li><a href="#the-translation-was-selective-and-explicit">The translation was selective and explicit</a></li>
+</ul>
+</li>
+<li><a href="#how-verification-and-the-live-explanations-work">How verification and the live explanations work</a></li>
+<li><a href="#which-parts-remain-opaque">Which parts remain opaque?</a></li>
+<li><a href="#inspect-the-evidence">Inspect the evidence</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><article><h1 id="how-the-polished-video-was-made">How the polished video was made</h1>
+<p>This account explains this project's actual workflow, verified against its saved drafts, Python scripts, render recipe, and verification report on December 1, 2026. The final result is a <strong>75-second, 720p, 24 fps video</strong>. The comparison player and its live explanations are a separate review interface.</p>
+<div class="workflow-callout"><strong>Who did what?</strong> Codex coordinated and wrote the finishing code. CapCut AI proposed the first edit and supplied catalog media. Python translated the saved shot timings into FFmpeg instructions. FFmpeg rendered and encoded the final movie. The browser plays the files and synchronizes the comparison. <strong>ElevenLabs was not part of the delivered render.</strong></div>
+
+<h2 id="watch-the-tools-work-together">Watch the tools work together</h2>
+<section id="workflow-visual" class="wv" aria-label="Animated tool communication walkthrough">
+<div class="wv-top"><div><span class="wv-eyebrow">INSIDE THIS PROJECT</span><h3>Follow one edit from request to playback</h3></div><span id="wv-counter" class="wv-count">Step 1 of 12</span></div>
+<div class="wv-controls"><button id="wv-play" type="button">Play walkthrough</button><button id="wv-prev" type="button">Previous step</button><button id="wv-next" type="button">Next step</button><button id="wv-reset" type="button">Restart</button><label for="wv-speed">Pace</label><select id="wv-speed"><option value="7000">Read slowly</option><option value="4500" selected>Normal</option><option value="2200">Quick overview</option></select></div>
+<div class="wv-progress" aria-hidden="true"><div id="wv-progress-fill"></div></div>
+<div class="wv-map-wrap"><svg id="wv-map" viewBox="0 0 900 500" role="img" aria-labelledby="wv-svg-title wv-svg-desc">
+<title id="wv-svg-title">Tools and data in the pagoda editing workflow</title><desc id="wv-svg-desc">Codex coordinates CapCut cloud editing and local Python and FFmpeg programs. The selected step highlights communicating components. A text explanation follows the diagram.</desc>
+<defs><marker id="wv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<g class="wv-lanes"><rect x="8" y="18" width="884" height="92" rx="14"/><rect x="8" y="195" width="884" height="100" rx="14"/><rect x="8" y="375" width="884" height="100" rx="14"/></g>
+<g id="wv-edges"></g>
+<g class="wv-node" data-node="you" transform="translate(20 25)"><rect width="180" height="78" rx="11"/><text x="90" y="31">You</text><text class="wv-sub" x="90" y="53">Direction + approval</text></g>
+<g class="wv-node" data-node="codex" transform="translate(360 25)"><rect width="180" height="78" rx="11"/><text x="90" y="31">Codex</text><text class="wv-sub" x="90" y="53">Coordinator + code</text></g>
+<g class="wv-node" data-node="plugin" transform="translate(700 25)"><rect width="180" height="78" rx="11"/><text x="90" y="31">CapCut plugin</text><text class="wv-sub" x="90" y="53">Tool interface</text></g>
+<g class="wv-node" data-node="builder" transform="translate(20 205)"><rect width="180" height="78" rx="11"/><text x="90" y="31">Builder + JSON</text><text class="wv-sub" x="90" y="53">Local draft edits</text></g>
+<g class="wv-node" data-node="cloud" transform="translate(360 205)"><rect width="180" height="78" rx="11"/><text x="90" y="31">CapCut cloud</text><text class="wv-sub" x="90" y="53">AI + assets + draft</text></g>
+<g class="wv-node" data-node="editor" transform="translate(700 205)"><rect width="180" height="78" rx="11"/><text x="90" y="31">Browser editor</text><text class="wv-sub" x="90" y="53">Studio export blocked</text></g>
+<g class="wv-node" data-node="python" transform="translate(20 385)"><rect width="180" height="78" rx="11"/><text x="90" y="31">Python + files</text><text class="wv-sub" x="90" y="53">Local finishing recipe</text></g>
+<g class="wv-node" data-node="ffmpeg" transform="translate(360 385)"><rect width="180" height="78" rx="11"/><text x="90" y="31">FFmpeg / FFprobe</text><text class="wv-sub" x="90" y="53">Render + measure</text></g>
+<g class="wv-node" data-node="player" transform="translate(700 385)"><rect width="180" height="78" rx="11"/><text x="90" y="31">Comparison player</text><text class="wv-sub" x="90" y="53">HTTP + browser</text></g>
+<g id="wv-packets"></g>
+</svg></div>
+<div class="wv-legend"><span><i class="wv-blue"></i>Instructions</span><span><i class="wv-green"></i>Data / results</span><span><i class="wv-amber"></i>Blocked route</span><span>ElevenLabs: unused in this render</span></div>
+<div id="wv-story" class="wv-story" aria-live="polite"><span id="wv-phase" class="wv-eyebrow"></span><h4 id="wv-title"></h4><p id="wv-description"></p><dl><div><dt>What crosses the boundary</dt><dd id="wv-message"></dd></div><div><dt>Why this step exists</dt><dd id="wv-purpose"></dd></div></dl><details><summary>Inspect the handoff and its evidence</summary><p id="wv-envelope-label"></p><pre><code id="wv-payload"></code></pre><a id="wv-evidence">Inspect supporting artifact</a></details></div>
+<div id="wv-stages" class="wv-stages" role="group" aria-label="Choose a workflow step"></div>
+<p class="wv-note">The cloud and local tools exchange explicit inputs and outputs through Codex. No direct CapCut-to-FFmpeg or ElevenLabs integration was used.</p>
+</section>
+
+
+<p>The animation reconstructs the application-level handoffs from this project's saved evidence. The message cards summarize those handoffs; they are not verbatim network logs. Moving dots show the direction of a handoff, not processing speed or elapsed time. Blue denotes instructions, green denotes data/results, and amber marks the failed browser-export route.</p>
+<h2 id="the-workflow-at-a-glance">The workflow at a glance</h2>
+<ol class="workflow-flow">
+<li><strong>You → Codex</strong><span>Creative requests, corrections, 24 fps requirement, and approval of the local-render fallback.</span></li>
+<li><strong>Codex ↔ CapCut plugin ↔ CapCut services</strong><span>Upload footage; request and retrieve a rough cut; find catalog media; save the revised editable draft.</span></li>
+<li><strong>Saved JSON + local media → Python → FFmpeg</strong><span>Read nine shot timings; explicitly recreate text, color, and sound; render the final MP4.</span></li>
+<li><strong>Final MP4 → verification → comparison player</strong><span>Check format and decoding, measure audio, inspect sample frames, then serve both videos with timed explanations.</span></li>
+</ol>
+
+<p>These arrows represent tool requests and data transfers. CapCut and FFmpeg did not negotiate with each other. Codex was the coordinator between a cloud editing service and local programs.</p>
+<h2 id="the-role-of-each-component">The role of each component</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it actually did here</th>
+<th>What it handed to the next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You</td>
+<td>Set the direction; requested the improvements and 24 fps; reported failed logins; explicitly authorized local rendering with a comparable color treatment.</td>
+<td>Instructions in the chat, including acceptance of the fallback.</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>Interpreted the requests, inspected source media and saved results, revised shot boundaries, wrote and ran the finishing and verification scripts, and built the player/report.</td>
+<td>Structured plugin requests, JSON drafts, Python code, an FFmpeg command/filter graph, and HTML/JavaScript.</td>
+</tr>
+<tr>
+<td>CapCut plugin</td>
+<td>Exposed tool interfaces for uploading, AI editing, material lookup, and cloud-draft exchange. Its bundled Python editing functions modified the local draft.</td>
+<td>Source media ID, editing session/status, rough-cut preview, editable draft data, catalog references, and browser-editor links.</td>
+</tr>
+<tr>
+<td>CapCut AI / cloud</td>
+<td>Produced the first 75-second rough cut, muted source-clip audio, selected the piano, and stored the refined cloud draft.</td>
+<td>A 30 fps rough-cut preview and an editable description of clips and assets. The refined cloud draft also contains the added labels, ambience, and filter.</td>
+</tr>
+<tr>
+<td>CapCut browser editor</td>
+<td>Was the attempted interactive playback/export destination. Repeated sign-in/loading failures prevented a usable editing/export session.</td>
+<td>No successful final 24 fps Studio export. The saved cloud draft remained usable as data.</td>
+</tr>
+<tr>
+<td>Python and local files</td>
+<td>Loaded JSON, validated shot timing, constructed the command, wrote subtitle/filter files, launched FFmpeg, and saved verification results.</td>
+<td>Explicit instructions plus paths to the original footage and two audio files.</td>
+</tr>
+<tr>
+<td>FFmpeg / FFprobe</td>
+<td>FFmpeg decoded, cut, concatenated, color-corrected, composited titles, mixed audio, and encoded the final file. FFprobe read media metadata; FFmpeg also performed decode, black-frame, and loudness checks.</td>
+<td>The final H.264/AAC MP4, logs, and measurements. These are conventional media-processing operations, not new generative AI footage.</td>
+</tr>
+<tr>
+<td>Browser + local Python HTTP server</td>
+<td>Served files over localhost with byte-range seeking; played both videos; mapped polished time to original time; displayed explanations.</td>
+<td>The interactive comparison you see. It does not need a CapCut session.</td>
+</tr>
+<tr>
+<td>ElevenLabs</td>
+<td>No role in the delivered render. The audio inputs are the saved CapCut piano and nature recording.</td>
+<td>No ElevenLabs voice, music, sound-effects file, or API handoff is referenced by the renderer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-they-communicated-the-actual-handoffs">How they communicated: the actual handoffs</h2>
+<h3 id="1-your-words-became-tool-requests">1. Your words became tool requests</h3>
+<p>Codex received your requests through this chat. The creative brief concerned a tighter architectural showcase, a teaser and ending, restrained titles and color, a piano bed, and sparse outdoor ambience. This is a summary of the intent, <strong>not a recovered verbatim CapCut prompt</strong>: the local evidence set does not contain a complete original request/response transcript.</p>
+<p>The plugin interface uses named tools with structured arguments and structured results. MCP is the tool protocol/interface used by the assistant; it is not a video format or an editing model. We can describe the tool boundary and its returned artifacts without claiming access to CapCut's private internal services.</p>
+<h3 id="2-the-video-crossed-into-capcut-as-media-bytes">2. The video crossed into CapCut as media bytes</h3>
+<p>The original <code>pagoda_walk.mp4</code> was uploaded to CapCut. CapCut assigned it the media identifier recorded in <code>capcut_edit_status.json</code>. Subsequent drafts refer to the upload through a <code>vid://…</code> source reference. That reference is a handle to footage, not the footage itself.</p>
+<p>The upload and draft are cloud-side state. The original file also remained on this computer and later became the local renderer's video input. The final was rendered from that original, rather than from the compressed 30 fps rough-cut preview.</p>
+<h3 id="3-ai-editing-returned-a-proposal-not-the-finished-deliverable">3. AI editing returned a proposal, not the finished deliverable</h3>
+<p>The plugin's AI-edit interface starts an editing job; progress/result polling retrieves its updates and results. The saved state records a completed AI session. Its editable seed, <code>capcut_seed.json</code>, contains nine source ranges and a piano segment spanning 75 seconds.</p>
+<p>The returned preview was 30 fps and the seed lacked the later titles, ambience, and color filter. Codex inspected and refined this proposal. A source range even extended to 201 seconds although the source ends at 200.750 seconds; the final edit corrects that overrun.</p>
+<p>CapCut's internal model, scoring rules, exact scene-understanding process, and private rendering implementation are not exposed by these artifacts. The output shows what it selected; it does not reveal every reason inside the model.</p>
+<h3 id="4-codex-revised-a-machine-readable-timeline">4. Codex revised a machine-readable timeline</h3>
+<p><code>polish_capcut_draft.py</code> imports bundled CapCut builder functions such as <code>update_placement</code>, <code>update_material</code>, <code>apply_text</code>, <code>apply_audio</code>, and <code>apply_filter</code>. These functions run locally on a Python dictionary representing the draft. Calling one is not the same as sending a new instruction to CapCut AI.</p>
+<p>The script changes the nine source ranges and placements, mutes their embedded audio, adds three text elements, adds two ambience placements with fades, and applies a 12%-strength catalog filter. Each operation returns a draft, validation result, affected segment IDs, and any warnings. The script saves 26 operations in <code>capcut_polish_audit.json</code>.</p>
+<p>Some builder warnings say <code>SOURCE_RANGE_UNVERIFIED</code>: the builder did not know real media lengths. Structural validity alone therefore did not prove safe source ranges. Separate assertions check all nine final video ranges against 200.750 seconds; the ambience excerpts were also checked against the supplied recording's duration.</p>
+<h3 id="5-the-revised-json-was-saved-to-the-cloud-and-read-back">5. The revised JSON was saved to the cloud and read back</h3>
+<p>The cloud-draft interface accepts a complete stdraft JSON document, session ID, and base package version. The package ID is a version marker that helps detect conflicting saves. A successful save produces a new version and editor links; the interface can also return a read-back snapshot.</p>
+<p>The project retains both <code>capcut_polished.json</code> (local revised draft) and <code>capcut_saved_cloud.json</code> (cloud read-back). The latter is what the final renderer opens. Read-back conversion can change IDs, expand fields, or omit unsupported features; it should not be treated as a byte-for-byte copy of the submitted JSON. The saved read-back includes all nine video segments plus the text, audio, and color-filter entries relevant here.</p>
+<h3 id="6-the-browser-editor-route-failed-you-approved-a-local-route">6. The browser-editor route failed; you approved a local route</h3>
+<p>The plugin's draft and media operations succeeded, while embedded/Chrome editor initialization remained blocked by the repeated login/loading behavior you reported. A connected plugin account and a working browser editor are distinct parts of the workflow. The evidence does not establish the underlying authentication bug's root cause.</p>
+<p>The available plugin interface did not supply a direct final-export operation. After your explicit approval, Codex used the saved edit data and local media to produce the final file. No successful Studio export is being implied by the word “polished.”</p>
+<h3 id="7-python-passed-files-and-arguments-to-ffmpeg">7. Python passed files and arguments to FFmpeg</h3>
+<p><code>render_polished_local.py</code> loads <code>capcut_saved_cloud.json</code>, selects the <code>VIDEO</code> segments, and sorts them by <code>timeline.start.ms</code>. It asserts that there are nine segments totaling 75,000 milliseconds. For each one, it takes the original-source start and its timeline duration, then constructs an FFmpeg input and trim operation.</p>
+<p>Here is one real segment, with unrelated fields omitted:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;video_3&quot;,
+  &quot;type&quot;: &quot;VIDEO&quot;,
+  &quot;attributes&quot;: {&quot;start.ms&quot;: 58000, &quot;end.ms&quot;: 70000, &quot;volume&quot;: 0.0},
+  &quot;timeline&quot;: {&quot;start.ms&quot;: 22000, &quot;duration.ms&quot;: 12000, &quot;end.ms&quot;: 34000}
+}
+</code></pre>
+<p>This means: take original seconds <strong>58–70</strong> and place those 12 seconds at polished seconds <strong>22–34</strong>. Source time and destination time are different clocks. At polished second 25, the matching original time is <code>58 + (25 − 22) = 61</code> seconds.</p>
+<p>The Python process launches FFmpeg through <code>subprocess.run(args, cwd=WORK, …)</code>, passing an argument list, a filter-graph file, and media file paths. FFmpeg reads those local files and writes the MP4 and logs. This step makes no request to CapCut or ElevenLabs.</p>
+<h2 id="what-ffmpeg-actually-did-to-the-picture-and-sound">What FFmpeg actually did to the picture and sound</h2>
+<h3 id="picture-decode-cut-join-grade-title-encode">Picture: decode → cut → join → grade → title → encode</h3>
+<p>For each shot, FFmpeg seeks into the original, trims the required duration, resets timestamps to zero, sets square pixels, and maintains 24 fps. It concatenates the nine shots using straight cuts. Global <code>colorbalance</code> and <code>eq</code> filters apply the gentle correction. The <code>ass</code> filter draws the titles from <code>polished_titles.ass</code> using local fonts and timed fades.</p>
+<p>The render uses <code>libx264</code>, preset <code>medium</code>, CRF 18, High profile, and <code>yuv420p</code>; audio is AAC at 192 kbit/s and 48 kHz. The MP4 uses <code>+faststart</code>, which places its index near the beginning for easier playback. <code>-r 24</code> and constant-frame-rate output specify the requested delivery format. These choices are recorded in <code>polished_render_recipe.json</code>; the file has 1,800 video frames over 75 seconds.</p>
+<h3 id="sound-two-existing-recordings-become-three-timeline-layers">Sound: two existing recordings become three timeline layers</h3>
+<p>The inputs are <code>capcut_piano.m4a</code> and <code>capcut_wind_birds.mp3</code>. The second filename ends in <code>.mp3</code>, but the supplied file was identified as AAC media; FFmpeg reads the media contents rather than trusting the extension. These are catalog recordings, not audio generated by ElevenLabs for this project.</p>
+<p>The piano spans the full 75 seconds, with −5.5 dB gain and opening/closing fades. The nature recording is split into two excerpts: source 0–15 seconds at polished 0–15, and source 30–35 at polished 70–75. The latter is delayed by 70,000 milliseconds. Both receive +11 dB gain, 80 Hz high-pass and 8 kHz low-pass filters, and fades. <code>amix</code> combines the three layers with automatic normalization disabled; a limiter is configured before the final 75-second trim.</p>
+<p>The original video's embedded audio is absent from the final mix. It remains playable through the comparison's Original audio selector. The delivered mix measured −23.47 LUFS integrated and −5.76 dBTP true peak. The analyzer's <code>input_*</code> fields describe the actual file; its <code>output_*</code> fields describe hypothetical loudness normalization, not another processing pass applied to this deliverable.</p>
+<h3 id="the-translation-was-selective-and-explicit">The translation was selective and explicit</h3>
+<p>The Python renderer <strong>imports the shot timings from the cloud JSON; it does not automatically render every CapCut field</strong>. Codex wrote the local text styles, color filters, audio gains, and mix routing explicitly in the script. Consequently:</p>
+<ul>
+<li>Pacing follows the saved nine-shot edit and original-source ranges.</li>
+<li>Text content and timing are preserved, while local font rendering and fades are recreated.</li>
+<li>The proprietary CapCut color filter is replaced by the approved comparable FFmpeg correction, not the same LUT.</li>
+<li>The audio uses the selected CapCut sources and intended placements, with locally measured gains rather than a literal conversion of cloud volume percentages.</li>
+</ul>
+<p>The saved renderer and filter graph are the authoritative recipe for what is baked into the final MP4. The cloud draft records editorial intent and its CapCut representation. They are related artifacts with documented differences.</p>
+<h2 id="how-verification-and-the-live-explanations-work">How verification and the live explanations work</h2>
+<p><code>verify_polished_local.py</code> invokes FFprobe for stream metadata and FFmpeg for a full decode, black-interval detection, and loudness measurement. It extracts 12 sample frames and uses Pillow to arrange a review sheet. Saved results confirm 75 seconds, 1280 × 720, 24/1 fps, 1,800 frames, stereo 48 kHz AAC, no reported decode errors, and no intervals detected by the configured black-frame check. Sampled visual review is not a frame-by-frame audit.</p>
+<p>The comparison is ordinary HTML/JavaScript with two video elements. <code>pagoda-shot-map.json</code> supplies the mapping between polished and original times. JavaScript seeks the original at edit boundaries and corrects drift during playback; an audio selector unmutes one soundtrack at a time. Turning off Match scenes makes independent viewing possible.</p>
+<p><code>pagoda-live-guide.js</code> holds authored notes with time ranges. Playback/time updates and seeking select the relevant Color, Pacing, Sound, and title explanation. These are not live AI interpretations of each frame, nor are they burned into the video. The optional chapter pause and previous/next controls are player functions.</p>
+<p>The Python HTTP server binds to <code>127.0.0.1:64078</code> and supports HTTP byte ranges, allowing the browser to request portions of a video when seeking. Playback uses local copies of the final and seek-optimized original. This local review stage needs neither CapCut login nor a cloud rendering call. That describes the original local review. This public edition serves relative assets directly through GitHub Pages, so viewers do not need that server.</p>
+<h2 id="which-parts-remain-opaque">Which parts remain opaque?</h2>
+<p>The application-level workflow is inspectable: inputs, selected cuts, source references, local edits, finishing code, output parameters, and checks. CapCut's internal AI reasoning and backend implementation remain opaque. This report also cannot reconstruct exact prompt text, every transient network response, upload transport internals, or a full cost ledger from files that were not retained.</p>
+<p>No ElevenLabs media or integration is in the delivered render's input graph. If narration is desired later, ElevenLabs could be introduced as a new, explicit step: script → speech API → audio file → timed placement/mix → new export. That is a possible extension, not part of what happened here.</p>
+<p>A useful next improvement would be a single machine-readable finishing manifest for shots, titles, color, and audio, from which both renderer and explanations are generated. Currently the finishing script and live guide contain separately authored settings and notes. A unified manifest would make future revisions easier to audit and reduce the risk of an explanation drifting away from a changed render.</p>
+<h2 id="inspect-the-evidence">Inspect the evidence</h2>
+<p>These links open selected copies of the actual project artifacts, published alongside this page. Machine-specific paths have been normalized and internal cloud file-path fields removed; editorial settings and results are preserved. Private session/editor links and standalone catalog audio downloads are excluded.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>What it lets you inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="workflow-evidence/capcut_seed.json">AI seed</a></td>
+<td>CapCut's initial nine shots and piano segment.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/polish_capcut_draft.py">Draft-editing script</a> and <a href="workflow-evidence/capcut_polish_audit.json">operation audit</a></td>
+<td>Codex's explicit draft changes and builder warnings.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/capcut_polished.json">Local revised draft</a> and <a href="workflow-evidence/capcut_saved_cloud.json">cloud read-back</a></td>
+<td>The two representations of the refined CapCut edit.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/render_polished_local.py">Local rendering script</a></td>
+<td>Exactly how JSON, original footage, titles, and audio become an FFmpeg invocation.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/polished_render_recipe.json">Full render recipe</a> and <a href="workflow-evidence/polished_render.ffgraph">filter graph</a></td>
+<td>Shot objects, command arguments, and every final filter/mix operation.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/polished_titles.ass">Title file</a></td>
+<td>Text, fonts, placement, timing, and fades used in the MP4.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/verify_polished_local.py">Verification script</a> and <a href="workflow-evidence/polished_final_verification.json">saved results</a></td>
+<td>What was checked, thresholds, and measured outcomes.</td>
+</tr>
+<tr>
+<td><a href="workflow-evidence/polished_final_review.jpg">Sample-frame review sheet</a></td>
+<td>Twelve rendered frames reviewed across the finished movie.</td>
+</tr>
+<tr>
+<td><a href="pagoda-shot-map.json">Shot map</a>, <a href="pagoda-live-guide.js">live-guide JavaScript</a>, and <a href="workflow-evidence/serve_video_player.py">server code</a></td>
+<td>How comparison synchronization, explanations, and local delivery work.</td>
+</tr>
+</tbody>
+</table>
+<p>For exact change-by-change justifications and the full shot table, return to the <strong>Editing changes</strong> tab. This workflow tab explains the machinery that implemented those changes.</p></article></section><section id="capcut" role="tabpanel" aria-labelledby="tab-capcut" tabindex="0" hidden><details><summary>Contents — CapCut: frame by frame</summary><div class="toc">
+<ul>
+<li><a href="#capcut-frame-by-frame-what-it-contributed-and-why">CapCut, frame by frame: what it contributed and why</a><ul>
+<li><a href="#inspect-any-frame">Inspect any frame</a></li>
+<li><a href="#reading-the-frame-ranges">Reading the frame ranges</a></li>
+<li><a href="#blow-by-blow-capcut-ais-original-nine-choices">Blow-by-blow: CapCut AI's original nine choices</a></li>
+<li><a href="#what-capcut-instructed-across-those-frames">What CapCut instructed across those frames</a><ul>
+<li><a href="#video-source-selection-and-ordering">Video: source selection and ordering</a></li>
+<li><a href="#audio-a-soundtrack-spans-the-whole-edit">Audio: a soundtrack spans the whole edit</a></li>
+</ul>
+</li>
+<li><a href="#what-capcut-did-after-the-first-ai-cut">What CapCut did after the first AI cut</a></li>
+<li><a href="#capcuts-contribution-in-the-delivered-1800-frames">CapCut's contribution in the delivered 1,800 frames</a></li>
+<li><a href="#how-to-audit-a-particular-frame-yourself">How to audit a particular frame yourself</a></li>
+<li><a href="#evidence-and-the-boundary-of-certainty">Evidence and the boundary of certainty</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><article><h1 id="capcut-frame-by-frame-what-it-contributed-and-why">CapCut, frame by frame: what it contributed and why</h1>
+<p>The saved CapCut preview contains <strong>2,250 frames at 30 fps over 75 seconds</strong>; FFprobe verified those numbers for this report. The delivered polished movie contains <strong>1,800 frames at 24 fps</strong>. Those are two different outputs. A frame number must always identify which output it belongs to.</p>
+<div class="workflow-callout"><strong>CapCut's substantive AI contribution was selection and assembly:</strong> nine source excerpts, their order and lengths, muted source audio, and a piano choice. Codex then revised that edit, used CapCut's builder/cloud system to store titles, ambience, and a filter, and rendered the final locally. CapCut did not generate new architectural imagery for this movie.</div>
+
+<h2 id="inspect-any-frame">Inspect any frame</h2>
+<p>Choose a frame below to see its owning shot, requested original-source time, recorded operation, editorial justification, and fate in the final edit. The complete CSV ledgers provide one row for every frame: <strong>2,250 preview rows and 1,800 final rows</strong>.</p>
+<p>For CapCut's preview, source times are the <strong>nominal requests reconstructed from the seed timeline</strong>. Its private 24-to-30 fps conversion and behavior beyond the source end are not recorded, so these times do not prove which source image was used in every encoded preview frame. For the final, source frame indices follow the explicit local 24 fps edit recipe. Neither ledger claims a fresh AI decision for every image.</p>
+<div id="frame-inspector" class="frame-inspector" aria-label="Frame contribution inspector">
+<div class="frame-inputs"><label for="audit-version">Output to inspect</label><select id="audit-version"><option value="seed">CapCut AI preview · 30 fps · 2,250 frames</option><option value="final">Delivered final · 24 fps · 1,800 frames</option></select><label for="audit-frame">Frame index (starts at 0)</label><input id="audit-frame" type="number" min="0" max="2249" step="1" value="0"><button id="audit-prev" type="button">Previous frame</button><button id="audit-next" type="button">Next frame</button></div>
+<label for="audit-scrub">Browse the frame ledger</label><input id="audit-scrub" type="range" min="0" max="2249" step="1" value="0">
+<div id="audit-detail" aria-live="polite"></div><noscript><p>Enable JavaScript for the frame inspector, or download the complete CSV ledgers below.</p></noscript>
+</div>
+
+<p><a href="workflow-evidence/capcut_preview_frames.csv">Download every CapCut preview frame</a> · <a href="workflow-evidence/polished_final_frames.csv">Download every delivered final frame</a> · <a href="capcut-frame-audit.json">Inspect the generated shot data</a></p>
+<h2 id="reading-the-frame-ranges">Reading the frame ranges</h2>
+<p>All frame ranges below are <strong>zero-based and inclusive</strong>. Timeline and source time ranges are start-inclusive and end-exclusive. At 30 fps, frames 0–89 occupy 0–3 seconds. At 24 fps, frames 0–71 occupy that same three-second duration. Removing frames by cutting passages is different from accelerating the camera.</p>
+<p>The seed's chosen durations sum to exactly 75 seconds. Its nine timeline intervals cover all 2,250 preview frames. Within each shot, the recorded instruction is to continue the selected source excerpt; no masks, per-frame retouching, geometry repair, or synthesized in-between-frame settings are present in the seed.</p>
+<h2 id="blow-by-blow-capcut-ais-original-nine-choices">Blow-by-blow: CapCut AI's original nine choices</h2>
+<p>The operations and numbers are recorded facts. The “why” column gives an <strong>editorial interpretation of the observable result</strong>, not a quotation of CapCut's hidden reasoning. Scene descriptions use the project's source review; frames in transitional passages can face walls or stairs rather than a named room.</p>
+<table>
+<thead>
+<tr>
+<th>CapCut preview frames / time</th>
+<th>Recorded source selection</th>
+<th>What CapCut did</th>
+<th>Editorial justification and limits</th>
+<th>What happened in the final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–89 / 0–3 s</strong></td>
+<td><code>video_0</code>: source <strong>195–198 s</strong></td>
+<td>Moved a three-second excerpt from near the end to the beginning.</td>
+<td>A brief landscape/tea-room-window teaser previews the destination. Its role is a hook; there is no evidence of a new image-generation pass.</td>
+<td>Codex shifted the excerpt to <strong>197.5–200.5 s</strong>, still 3 s, final frames <strong>0–71</strong>.</td>
+</tr>
+<tr>
+<td><strong>90–329 / 3–11 s</strong></td>
+<td><code>video_1</code>: source <strong>0–8 s</strong></td>
+<td>Returned to the opening exterior for eight seconds.</td>
+<td>Establishes the building after the teaser and restores an exterior-to-interior tour. Eight seconds limited the amount of approach shown.</td>
+<td>Codex extended this to <strong>0–12 s</strong>, final time 3–15 s, frames <strong>72–359</strong>, and added the title later.</td>
+</tr>
+<tr>
+<td><strong>330–539 / 11–18 s</strong></td>
+<td><code>video_2</code>: source <strong>16–23 s</strong></td>
+<td>Skipped source 8–16 s and retained a seven-second entry passage.</td>
+<td>Removes eight seconds of connecting travel while retaining orientation. A hard jump can compress space, which is why recognizable entry coverage matters.</td>
+<td>Same source excerpt survives, moved to final time <strong>15–22 s</strong>, frames <strong>360–527</strong>.</td>
+</tr>
+<tr>
+<td><strong>540–779 / 18–26 s</strong></td>
+<td><code>video_3</code>: source <strong>62–70 s</strong></td>
+<td>Jumped ahead by 39 source seconds, retaining eight seconds of dining-room coverage.</td>
+<td>Prioritizes a furnished destination over navigation. The first cut was quite brief for examining room details.</td>
+<td>Codex widened it to <strong>58–70 s</strong>, final time 22–34 s, frames <strong>528–815</strong>. The revised incoming source gap is 35 s.</td>
+</tr>
+<tr>
+<td><strong>780–1019 / 26–34 s</strong></td>
+<td><code>video_4</code>: source <strong>90–98 s</strong></td>
+<td>Skipped source 70–90 s and selected an eight-second library approach/reveal.</td>
+<td>Advances to the next useful interior. It trades some route continuity for faster access to the room.</td>
+<td>Codex started two seconds earlier at <strong>88 s</strong>, final time 34–44 s, frames <strong>816–1055</strong>.</td>
+</tr>
+<tr>
+<td><strong>1020–1439 / 34–48 s</strong></td>
+<td><code>video_5</code>: source <strong>98–112 s</strong></td>
+<td>Continued directly from the previous source range for fourteen seconds.</td>
+<td>Gives the library more sustained attention. Although it is a separate timeline segment, its source start matches the preceding source end, so the seed does not introduce a time jump there.</td>
+<td>Codex extended it to <strong>98–113 s</strong>, final time 44–59 s, frames <strong>1056–1415</strong>.</td>
+</tr>
+<tr>
+<td><strong>1440–1589 / 48–53 s</strong></td>
+<td><code>video_6</code>: source <strong>140–145 s</strong></td>
+<td>Jumped ahead 28 source seconds and kept five seconds of a later connecting/stair passage.</td>
+<td>Possibly intended as a bridge; the retained passage spent valuable showcase time on navigation. That limitation is visible in the cut, but the model's motive is unrecorded.</td>
+<td>Codex replaced it with <strong>113–119 s</strong>, continuing the library instead: final time 59–65 s, frames <strong>1416–1559</strong>.</td>
+</tr>
+<tr>
+<td><strong>1590–2099 / 53–70 s</strong></td>
+<td><code>video_7</code>: source <strong>168–185 s</strong></td>
+<td>Skipped 23 source seconds, then retained seventeen seconds approaching the tea-room destination.</td>
+<td>A longer lead-in can preserve a sense of travel. Here it consumed substantial time on approach/wall-facing views, delaying the payoff.</td>
+<td>Codex replaced it with a <strong>5 s reveal at 190.75–195.75 s</strong>, final time 65–70 s, frames <strong>1560–1679</strong>.</td>
+</tr>
+<tr>
+<td><strong>2100–2249 / 70–75 s</strong></td>
+<td><code>video_8</code>: requested source <strong>196–201 s</strong></td>
+<td>Added a five-second closing excerpt from near the end.</td>
+<td>Reserves a landscape payoff, but requests <strong>0.250 s past the 200.750 s source end</strong>. The seed is demonstrably overlong; the preview's exact last-image handling is not established by its timeline.</td>
+<td>Codex corrected the range to <strong>195.75–200.75 s</strong>, final frames <strong>1680–1799</strong>. FFmpeg rendered the delivered ending.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-capcut-instructed-across-those-frames">What CapCut instructed across those frames</h2>
+<h3 id="video-source-selection-and-ordering">Video: source selection and ordering</h3>
+<p>All nine video entries refer to the same uploaded source ID, and all have <code>volume: 0</code>. The seed describes source ranges and timeline placements at 1280 × 720. It contains no text, color-filter, or transition segments. The edit is assembled from existing footage. The source camera motion comes from the original render; CapCut did not create the pagoda model or animate that camera in this workflow.</p>
+<p>Its preview is 30 fps despite the source being 24 fps. Metadata establishes the output rate, but does not establish whether CapCut duplicated, blended, or otherwise resampled individual images. The delivered file avoids using that preview as its source: it returns to the original 24 fps footage.</p>
+<h3 id="audio-a-soundtrack-spans-the-whole-edit">Audio: a soundtrack spans the whole edit</h3>
+<p>The seed selects the CapCut piano resource <code>v1281bgd000cdc7fgu7og65k0s8tti60</code> as <code>bgm_patch</code>, placed at timeline 0–75 s on layer 100. Its settings specify volume <strong>0.14</strong>, a <strong>2,000 ms fade-in</strong>, a <strong>3,500 ms fade-out</strong>, and <code>auto_loop: true</code>. A source end of 120.059 s is recorded, longer than the 75-second placement; that field alone is not evidence that a repeat was needed.</p>
+<p>Those fade durations correspond nominally to preview frames <strong>0–59</strong> at the opening and a closing fade starting at <strong>71.5 s / frame 2145</strong>, running to the 75-second end. Audio is processed in samples, however, so a video-frame index is just a time reference. The seed does not reveal the cloud renderer's gain/fade curve implementation. Its volume value 0.14 should not be conflated with the final renderer's −5.5 dB adjustment.</p>
+<p>The editorial purpose is a consistent musical bed and avoidance of competing embedded music. The nature sounds, their placements, and their final mixing were later additions directed by Codex; they were not choices present in this seed. Neither the piano nor ambience was synthesized through ElevenLabs for this render.</p>
+<h2 id="what-capcut-did-after-the-first-ai-cut">What CapCut did after the first AI cut</h2>
+<p>The distinction here is between <strong>CapCut AI choosing an edit</strong> and <strong>CapCut tools executing Codex's explicit instructions</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>CapCut's actual role</th>
+<th>Decision owner and justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local builder edits</td>
+<td>Bundled Python functions changed and validated timeline dictionaries: 18 placement/trim operations, three text additions, four ambience/add-fade operations, and one filter addition.</td>
+<td>Codex specified the new values. Keeping library coverage and shortening navigation were editorial refinements, not independently re-decided by CapCut AI.</td>
+</tr>
+<tr>
+<td>Cloud save/read-back</td>
+<td>Stored the revised draft and returned its CapCut representation, including the nine revised video segments, three text entries, three audio entries, and one filter.</td>
+<td>Codex supplied the draft. The cloud read-back demonstrates stored state, not proof that the browser editor played or exported it.</td>
+</tr>
+<tr>
+<td>Catalog assets</td>
+<td>Supplied the selected piano and the wind/bird recording; provided references to fonts and a color filter.</td>
+<td>Piano selection is present in the AI seed. Codex directed later ambience placement and finishing settings.</td>
+</tr>
+<tr>
+<td>Browser editor</td>
+<td>Received the attempted editor navigation, but remained unusable amid repeated sign-in/loading failures.</td>
+<td>No successful final export occurred there. The evidence establishes the observed blockage, not its precise internal cause.</td>
+</tr>
+<tr>
+<td>Final movie</td>
+<td>The saved shot data and catalog audio were inputs to the approved local finish.</td>
+<td>Codex wrote the recipe and FFmpeg rendered it; CapCut did not output the delivered 24 fps MP4.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="capcuts-contribution-in-the-delivered-1800-frames">CapCut's contribution in the delivered 1,800 frames</h2>
+<p>Every delivered frame uses source timing from the <strong>Codex-revised CapCut cloud draft</strong>, then receives the same local color correction. Source-image identity comes from the local edit recipe, not from a verified pixel match against the cloud preview. The per-frame ledger records the source index and the active title for each delivered frame.</p>
+<table>
+<thead>
+<tr>
+<th>Delivered frame range</th>
+<th>Later finishing operation</th>
+<th>Attribution and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–1799</strong></td>
+<td>Nine-shot selection, globally applied subtle cool-neutral balancing, final encoding at 24 fps.</td>
+<td>CapCut AI supplied the initial structure; Codex revised the shots. Codex supplied local color parameters and FFmpeg applied/encoded them. The cloud's 12% proprietary filter is not the filter used in the MP4.</td>
+</tr>
+<tr>
+<td><strong>84–179</strong> / 3.5–7.5 s</td>
+<td>“Pagoda at Dusk,” including its fades.</td>
+<td>Codex added the title to the CapCut draft and recreated it locally. It names the presentation without making unsupported location/history claims.</td>
+</tr>
+<tr>
+<td><strong>1152–1235</strong> / 48–51.5 s</td>
+<td>“Library,” including its fades.</td>
+<td>Same decision/implementation split. The label orients the viewer while remaining brief.</td>
+</tr>
+<tr>
+<td><strong>1608–1679</strong> / 67–70 s</td>
+<td>“Tea Room,” including its fades.</td>
+<td>Same split; identifies the short reveal after the long approach was removed.</td>
+</tr>
+<tr>
+<td><strong>0–359</strong> and <strong>1680–1799</strong></td>
+<td>Outdoor ambience is scheduled beneath the piano.</td>
+<td>CapCut supplied the recording. Codex specified placement, gain, filtering, and fades; FFmpeg mixed it. A scheduled audio/title interval can start at zero gain/opacity during a fade.</td>
+</tr>
+</tbody>
+</table>
+<p>No record supports saying that CapCut sharpened every frame, denoised the footage, repaired architecture, stabilized the camera, added room-specific masks, or generated narration. The “polish” here is editing, restrained color/text finishing, and soundtrack design. It should be judged on those changes.</p>
+<h2 id="how-to-audit-a-particular-frame-yourself">How to audit a particular frame yourself</h2>
+<p>For a delivered frame index <code>f</code>, polished time is <code>f / 24</code>. Locate the shot whose timeline contains that time; the recipe's original-source frame is <code>source_start_seconds × 24 + (f − shot_start_seconds × 24)</code>. All final boundaries land on original 24 fps frames.</p>
+<p>For example, final <strong>frame 600</strong> starts at polished second <strong>25</strong>. It belongs to <code>video_3</code>, which begins at polished 22 s using source 58 s. Thus its original-source time is <strong>61 s</strong>, source frame <strong>1464</strong>. The frame receives the global local grade, has no active title, and falls in the piano-only interior section. CapCut's first cut had selected source 62–70 s for this room; Codex widened the source coverage to 58–70 s before the local render.</p>
+<p>The CSVs are computed from the actual saved JSON, not typed by hand. They include frame index, output time, shot, requested source time, source-range status, recorded operation, rationale, and final fate; the final ledger also includes the recipe's source frame and scheduled finishing layers. Repeated explanations across neighboring rows are intentional: the saved edit usually applies the same instruction across a whole shot.</p>
+<h2 id="evidence-and-the-boundary-of-certainty">Evidence and the boundary of certainty</h2>
+<ul>
+<li><a href="workflow-evidence/capcut_seed.json">CapCut AI seed</a>: the first selection, ordering, muted source audio, and piano settings.</li>
+<li><a href="workflow-evidence/capcut_preview_probe.json">Preview metadata</a>: 30 fps, 2,250 frames, 75 s; measured from the saved CapCut preview for this tab.</li>
+<li><a href="workflow-evidence/polish_capcut_draft.py">Draft-editing code</a>, <a href="workflow-evidence/capcut_polish_audit.json">26-operation audit</a>, and <a href="workflow-evidence/capcut_saved_cloud.json">cloud read-back</a>: which changes followed and who supplied their values.</li>
+<li><a href="workflow-evidence/polished_render_recipe.json">Final render recipe</a>, <a href="workflow-evidence/render_polished_local.py">rendering code</a>, and <a href="workflow-evidence/polished_final_verification.json">verification</a>: what actually produced the final file.</li>
+<li><a href="workflow-evidence/build_capcut_frame_audit.py">Frame-ledger generator</a>: how the two complete frame ledgers were derived.</li>
+</ul>
+<p>This is a frame-indexed audit of recorded instructions and their rationale. It is not a claim to have recovered hidden model thoughts, observed every private backend operation, or visually inspected all 4,050 encoded frames. A codec-level image-matching analysis would be a separate investigation, particularly for the preview's 24-to-30 fps conversion and its overlong final request.</p></article></section>
+<noscript><style>section[role="tabpanel"][hidden]{display:block!important}.report-tabs{display:none}</style><p>JavaScript is disabled; all report sections are shown.</p></noscript>
+</main><script src="report-tabs.js"></script><script src="capcut-frame-inspector.js"></script><script src="workflow-animation.js"></script></body></html>

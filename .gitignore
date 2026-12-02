@@ -1,0 +1,13 @@
+.video_review/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+pagoda_walk.mp4
+pagoda_polished_24fps.mp4
+capcut_piano.m4a
+capcut_wind_birds.mp3
+*.log
+*.progress
+publication-check.json

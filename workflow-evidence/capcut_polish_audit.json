@@ -1,0 +1,232 @@
+[
+  {
+    "label": "Place video_8",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_8"
+    ]
+  },
+  {
+    "label": "Trim video_8",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_8"
+    ]
+  },
+  {
+    "label": "Place video_7",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_7"
+    ]
+  },
+  {
+    "label": "Trim video_7",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_7"
+    ]
+  },
+  {
+    "label": "Place video_6",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_6"
+    ]
+  },
+  {
+    "label": "Trim video_6",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_6"
+    ]
+  },
+  {
+    "label": "Place video_5",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_5"
+    ]
+  },
+  {
+    "label": "Trim video_5",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_5"
+    ]
+  },
+  {
+    "label": "Place video_4",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_4"
+    ]
+  },
+  {
+    "label": "Trim video_4",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_4"
+    ]
+  },
+  {
+    "label": "Place video_3",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_3"
+    ]
+  },
+  {
+    "label": "Trim video_3",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_3"
+    ]
+  },
+  {
+    "label": "Place video_2",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_2"
+    ]
+  },
+  {
+    "label": "Trim video_2",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_2"
+    ]
+  },
+  {
+    "label": "Place video_1",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_1"
+    ]
+  },
+  {
+    "label": "Trim video_1",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_1"
+    ]
+  },
+  {
+    "label": "Place video_0",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; the new duration was not checked against the real media."
+    ],
+    "added": [],
+    "updated": [
+      "video_0"
+    ]
+  },
+  {
+    "label": "Trim video_0",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "video_0"
+    ]
+  },
+  {
+    "label": "Opening title",
+    "warnings": [],
+    "added": [
+      "text:e4de59840abc4db8b9a04dc873f8ea5c"
+    ],
+    "updated": []
+  },
+  {
+    "label": "Library label",
+    "warnings": [],
+    "added": [
+      "text:ae8501d625da4765b3b17e7a6f96fb09"
+    ],
+    "updated": []
+  },
+  {
+    "label": "Tea room label",
+    "warnings": [],
+    "added": [
+      "text:6df6be46ea2d4990a253820f8c3adcc6"
+    ],
+    "updated": []
+  },
+  {
+    "label": "Exterior ambience",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; requested audio range was not checked against the real media."
+    ],
+    "added": [
+      "audio:e77d4a8dd0864bf4bb1d07f0c2eeb155"
+    ],
+    "updated": []
+  },
+  {
+    "label": "Exterior ambience fades",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "audio:e77d4a8dd0864bf4bb1d07f0c2eeb155"
+    ]
+  },
+  {
+    "label": "Closing ambience",
+    "warnings": [
+      "SOURCE_RANGE_UNVERIFIED: source length is unavailable; requested audio range was not checked against the real media."
+    ],
+    "added": [
+      "audio:1177f4cb0f2d492ba8a58c8814f90a8b"
+    ],
+    "updated": []
+  },
+  {
+    "label": "Closing ambience fades",
+    "warnings": [],
+    "added": [],
+    "updated": [
+      "audio:1177f4cb0f2d492ba8a58c8814f90a8b"
+    ]
+  },
+  {
+    "label": "Subtle cool-neutral finish",
+    "warnings": [],
+    "added": [
+      "color_filter:f1f49aae518e491296d1c488e32f981f"
+    ],
+    "updated": []
+  }
+]

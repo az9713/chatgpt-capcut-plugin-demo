@@ -1,0 +1,231 @@
+{
+  "sourceDuration": 200.75,
+  "seed": {
+    "fps": 30,
+    "count": 2250,
+    "shots": [
+      {
+        "id": "video_0",
+        "label": "Near-ending teaser",
+        "first": 0,
+        "last": 89,
+        "start": 0.0,
+        "duration": 3.0,
+        "sourceStart": 195.0,
+        "operation": "Move a three-second near-ending excerpt before the exterior.",
+        "why": "Preview the destination and create an opening hook; editorial interpretation, not recovered AI reasoning.",
+        "fate": "Codex shifted source 195–198 to 197.5–200.5 s; final frames 0–71."
+      },
+      {
+        "id": "video_1",
+        "label": "Exterior establishment",
+        "first": 90,
+        "last": 329,
+        "start": 3.0,
+        "duration": 8.0,
+        "sourceStart": 0.0,
+        "operation": "Select eight seconds from the source opening after the teaser.",
+        "why": "Establish the building and restore an exterior-to-interior route.",
+        "fate": "Codex extended source 0–8 to 0–12 s; final frames 72–359."
+      },
+      {
+        "id": "video_2",
+        "label": "Entry passage",
+        "first": 330,
+        "last": 539,
+        "start": 11.0,
+        "duration": 7.0,
+        "sourceStart": 16.0,
+        "operation": "Skip source 8–16 s; retain source 16–23 s.",
+        "why": "Compress connecting travel while preserving entry orientation.",
+        "fate": "Same source range retained at final 15–22 s; frames 360–527."
+      },
+      {
+        "id": "video_3",
+        "label": "Dining room",
+        "first": 540,
+        "last": 779,
+        "start": 18.0,
+        "duration": 8.0,
+        "sourceStart": 62.0,
+        "operation": "Skip source 23–62 s; retain eight seconds of room coverage.",
+        "why": "Prioritize the furnished destination over navigation; the first selection is brief.",
+        "fate": "Codex widened source 62–70 to 58–70 s; final frames 528–815."
+      },
+      {
+        "id": "video_4",
+        "label": "Library approach",
+        "first": 780,
+        "last": 1019,
+        "start": 26.0,
+        "duration": 8.0,
+        "sourceStart": 90.0,
+        "operation": "Skip source 70–90 s; retain an eight-second approach/reveal.",
+        "why": "Reach the next useful interior sooner, at the cost of route continuity.",
+        "fate": "Codex widened source 90–98 to 88–98 s; final frames 816–1055."
+      },
+      {
+        "id": "video_5",
+        "label": "Library continuation",
+        "first": 1020,
+        "last": 1439,
+        "start": 34.0,
+        "duration": 14.0,
+        "sourceStart": 98.0,
+        "operation": "Continue from source 98 s for fourteen seconds, contiguous with the prior source.",
+        "why": "Allow sustained room coverage without a source-time jump at this segment boundary.",
+        "fate": "Codex extended source 98–112 to 98–113 s; final frames 1056–1415."
+      },
+      {
+        "id": "video_6",
+        "label": "Connecting/stair passage",
+        "first": 1440,
+        "last": 1589,
+        "start": 48.0,
+        "duration": 5.0,
+        "sourceStart": 140.0,
+        "operation": "Skip source 112–140 s; retain five seconds of connecting travel.",
+        "why": "A possible bridge, but it uses showcase time on navigation. The model’s actual motive is unrecorded.",
+        "fate": "Codex replaced this source with 113–119 s of library continuation; final frames 1416–1559."
+      },
+      {
+        "id": "video_7",
+        "label": "Tea-room approach",
+        "first": 1590,
+        "last": 2099,
+        "start": 53.0,
+        "duration": 17.0,
+        "sourceStart": 168.0,
+        "operation": "Skip source 145–168 s; retain seventeen seconds of approach.",
+        "why": "Preserves travel, but delays the room payoff with a long approach and wall-facing views.",
+        "fate": "Codex replaced this source with 190.75–195.75 s; final frames 1560–1679."
+      },
+      {
+        "id": "video_8",
+        "label": "Closing view",
+        "first": 2100,
+        "last": 2249,
+        "start": 70.0,
+        "duration": 5.0,
+        "sourceStart": 196.0,
+        "operation": "Request source 196–201 s for the five-second ending.",
+        "why": "Reserve a closing payoff; the requested range overruns the actual 200.750 s source by 0.250 s.",
+        "fate": "Codex corrected the range to 195.75–200.75 s; final frames 1680–1799."
+      }
+    ]
+  },
+  "final": {
+    "fps": 24,
+    "count": 1800,
+    "shots": [
+      {
+        "id": "video_0",
+        "label": "Near-ending teaser",
+        "first": 0,
+        "last": 71,
+        "start": 0.0,
+        "duration": 3.0,
+        "sourceStart": 197.5,
+        "operation": "Move a three-second near-ending excerpt before the exterior.",
+        "why": "Preview the destination and create an opening hook; editorial interpretation, not recovered AI reasoning.",
+        "fate": "Codex shifted source 195–198 to 197.5–200.5 s; final frames 0–71."
+      },
+      {
+        "id": "video_1",
+        "label": "Exterior establishment",
+        "first": 72,
+        "last": 359,
+        "start": 3.0,
+        "duration": 12.0,
+        "sourceStart": 0.0,
+        "operation": "Select eight seconds from the source opening after the teaser.",
+        "why": "Establish the building and restore an exterior-to-interior route.",
+        "fate": "Codex extended source 0–8 to 0–12 s; final frames 72–359."
+      },
+      {
+        "id": "video_2",
+        "label": "Entry passage",
+        "first": 360,
+        "last": 527,
+        "start": 15.0,
+        "duration": 7.0,
+        "sourceStart": 16.0,
+        "operation": "Skip source 8–16 s; retain source 16–23 s.",
+        "why": "Compress connecting travel while preserving entry orientation.",
+        "fate": "Same source range retained at final 15–22 s; frames 360–527."
+      },
+      {
+        "id": "video_3",
+        "label": "Dining room",
+        "first": 528,
+        "last": 815,
+        "start": 22.0,
+        "duration": 12.0,
+        "sourceStart": 58.0,
+        "operation": "Skip source 23–62 s; retain eight seconds of room coverage.",
+        "why": "Prioritize the furnished destination over navigation; the first selection is brief.",
+        "fate": "Codex widened source 62–70 to 58–70 s; final frames 528–815."
+      },
+      {
+        "id": "video_4",
+        "label": "Library approach",
+        "first": 816,
+        "last": 1055,
+        "start": 34.0,
+        "duration": 10.0,
+        "sourceStart": 88.0,
+        "operation": "Skip source 70–90 s; retain an eight-second approach/reveal.",
+        "why": "Reach the next useful interior sooner, at the cost of route continuity.",
+        "fate": "Codex widened source 90–98 to 88–98 s; final frames 816–1055."
+      },
+      {
+        "id": "video_5",
+        "label": "Library continuation",
+        "first": 1056,
+        "last": 1415,
+        "start": 44.0,
+        "duration": 15.0,
+        "sourceStart": 98.0,
+        "operation": "Continue from source 98 s for fourteen seconds, contiguous with the prior source.",
+        "why": "Allow sustained room coverage without a source-time jump at this segment boundary.",
+        "fate": "Codex extended source 98–112 to 98–113 s; final frames 1056–1415."
+      },
+      {
+        "id": "video_6",
+        "label": "Connecting/stair passage",
+        "first": 1416,
+        "last": 1559,
+        "start": 59.0,
+        "duration": 6.0,
+        "sourceStart": 113.0,
+        "operation": "Skip source 112–140 s; retain five seconds of connecting travel.",
+        "why": "A possible bridge, but it uses showcase time on navigation. The model’s actual motive is unrecorded.",
+        "fate": "Codex replaced this source with 113–119 s of library continuation; final frames 1416–1559."
+      },
+      {
+        "id": "video_7",
+        "label": "Tea-room approach",
+        "first": 1560,
+        "last": 1679,
+        "start": 65.0,
+        "duration": 5.0,
+        "sourceStart": 190.75,
+        "operation": "Skip source 145–168 s; retain seventeen seconds of approach.",
+        "why": "Preserves travel, but delays the room payoff with a long approach and wall-facing views.",
+        "fate": "Codex replaced this source with 190.75–195.75 s; final frames 1560–1679."
+      },
+      {
+        "id": "video_8",
+        "label": "Closing view",
+        "first": 1680,
+        "last": 1799,
+        "start": 70.0,
+        "duration": 5.0,
+        "sourceStart": 195.75,
+        "operation": "Request source 196–201 s for the five-second ending.",
+        "why": "Reserve a closing payoff; the requested range overruns the actual 200.750 s source by 0.250 s.",
+        "fate": "Codex corrected the range to 195.75–200.75 s; final frames 1680–1799."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+[hidden]{display:none!important}
+.report-tabs{display:flex;gap:8px;border-bottom:1px solid #52617a;margin:0 0 24px;padding-bottom:12px;flex-wrap:wrap}
+.report-tabs button{font:600 16px system-ui;color:#bdc9dc;background:#1a202a;border:1px solid #52617a;border-radius:7px;padding:12px 20px;cursor:pointer}
+.report-tabs button[aria-selected="true"]{color:#101722;background:#c4daff;border-color:#c4daff}
+.report-tabs button:focus-visible,a:focus-visible{outline:3px solid #8ebaff;outline-offset:4px}
+.workflow-callout{background:#1a2b3c;border-left:4px solid #9ec6ff;padding:18px 22px;margin:24px 0}
+.workflow-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:step}
+.workflow-flow li{background:#1a202a;border:1px solid #52617a;border-radius:9px;padding:18px;counter-increment:step;margin:0}
+.workflow-flow li:before{content:counter(step);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#b9d2ff;color:#101216;font-weight:700;margin-right:9px}
+.workflow-flow strong{line-height:1.5}.workflow-flow span{display:block;margin-top:12px;color:#c4cedd}
+pre{padding:16px;background:#171e28;border:1px solid #394250;border-radius:7px;overflow:auto;line-height:1.5}
+pre code{white-space:pre;overflow-wrap:normal}
+.frame-inspector{border:1px solid #657b9c;border-radius:9px;padding:20px;background:#1a202a;margin:22px 0}
+.frame-inputs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.frame-inputs label{font-weight:600}.frame-inputs input{width:95px}
+.frame-inputs input,.frame-inputs select,.frame-inputs button{font:inherit;background:#101722;color:#e9edf4;border:1px solid #7385a1;border-radius:5px;padding:8px}
+.frame-inputs button{cursor:pointer}.frame-inputs button:disabled{opacity:.45;cursor:default}
+#audit-scrub{display:block;width:100%;margin:14px 0 24px;accent-color:#b9d2ff}
+#audit-detail p{margin:11px 0}#audit-detail p:first-child{font-size:18px}
+@media(max-width:650px){.workflow-flow{grid-template-columns:1fr}.report-tabs button{flex:1;padding:11px 9px;font-size:14px}}

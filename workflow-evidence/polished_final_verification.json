@@ -1,0 +1,28 @@
+{
+  "file": "assets/polished.mp4",
+  "duration_seconds": 75.0,
+  "width": 1280,
+  "height": 720,
+  "fps": "24/1",
+  "frames": 1800,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_channels": 2,
+  "audio_sample_rate": "48000",
+  "audio_measurements": {
+    "input_i": "-23.47",
+    "input_tp": "-5.76",
+    "input_lra": "6.50",
+    "input_thresh": "-33.71",
+    "output_i": "-21.58",
+    "output_tp": "-3.60",
+    "output_lra": "4.40",
+    "output_thresh": "-31.73",
+    "normalization_type": "dynamic",
+    "target_offset": "-1.42"
+  },
+  "decode_errors": [],
+  "black_intervals": [],
+  "bytes": 23616077,
+  "review_sheet": "workflow-evidence\\polished_final_review.jpg"
+}
